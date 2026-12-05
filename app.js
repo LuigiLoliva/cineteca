@@ -45,7 +45,7 @@ app.get('/catalogo', (req, res) => {
       console.error('Errore durante l\'analisi dell\'archivio:', erroreJSON);
       return res.status(500).send('Archivio dei film non valido.');
     }
-
+    //verifico se nell'url è stata passata una query string con se si ricerco altrimenti mostro tutti i film
     const titoloRicerca = typeof req.query.titolo === 'string'
       ? req.query.titolo.trim()
       : '';
@@ -116,16 +116,22 @@ app.post('/aggiungi', express.urlencoded({ extended: true }), (req, res) => {
         console.error('Errore durante l\'analisi dell\'archivio:', erroreJSON);
         return res.status(500).send('Archivio dei film non valido.');
       }
-
+      //controllo se sono stati forniti tutti i campi richiesti
+      if(!req.body.titolo || !req.body.regista || !req.body.anno || !req.body.genere || !req.body.durata || !req.body.paese || !req.body.casaCinematografica || !req.body.trama) {
+        return res.status(400).send('Tutti i campi sono obbligatori.');
+      }
       const nuovoFilm = {
-        id: film.reduce((idMassimo, opera) => Math.max(idMassimo, Number(opera.id) || 0), 0) + 1,
-        titolo: req.body.titolo,
+        id: film.reduce((idMassimo, opera) => Math.max(idMassimo, Number(opera.id) || 0), 0) + 1, //assegna id incrementale
+        titolo: req.body.titolo, //prendo i valori dal body della richiesta POST
         regista: req.body.regista,
         anno: parseInt(req.body.anno),
         genere: req.body.genere,
+        durata: parseInt(req.body.durata),
+        paese: req.body.paese,
+        casaCinematografica: req.body.casaCinematografica,
         trama: req.body.trama
       };
-
+      //uso stringify per convertire l'array (formato da vecchi film e nuovi) di film in una stringa
       fs.writeFile(percorsoArchivio, JSON.stringify([...film, nuovoFilm], null, 2), (erroreScrittura) => {
         if (erroreScrittura) {
           console.error('Errore durante l\'aggiunta del film:', erroreScrittura);

@@ -41,7 +41,12 @@
 					<div class="credits">
 						<% if (film.regista || film.director) { %><div><span class="credit-label">Regia</span><%= film.regista || film.director %></div><% } %>
 						<% if (film.cast || film.attori) { %><div><span class="credit-label">Cast</span><%= film.cast || film.attori %></div><% } %>
-						<% if (film.paese || film.nazionalita || film.country) { %><div><span class="credit-label">Paese</span><%= film.paese || film.nazionalita || film.country %></div><% } %>
+						<% if (film.paese || film.nazionalita || film.country) { %>
+							<div>
+								<span class="credit-label">Paese</span>
+								<%= film.paese || film.nazionalita || film.country %>
+							</div>
+						<% } %>
 						<%# esegue l'if, se vero mostra il contenuto ma poi va chiuso sotto l'if %>
 						<% if (film.casaCinematografica || film.productionCompany) { %>
 							<div>

@@ -826,6 +826,19 @@ textarea:focus-visible {
   font-size: 11px;
 }
 
+.film-card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+}
+
+.film-duration {
+  color: #9b9da5;
+  font-size: 11px;
+}
+
 .nessun-risultato {
   padding: 30px;
   color: var(--muted);
@@ -1168,7 +1181,8 @@ textarea:focus-visible {
   }
 
   .film-card-info p,
-  .film-year {
+  .film-year,
+  .film-duration {
     font-size: 10px;
   }
 

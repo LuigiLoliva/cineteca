@@ -68,7 +68,10 @@
                 <h3><a href="/film/<%= opera.id %>"><%= opera.titolo %></a></h3>
                 <p><%= opera.regista %></p>
               </div>
-              <span class="film-year"><%= opera.anno %></span>
+              <div class="film-card-meta">
+                <span class="film-year"><%= opera.anno %></span>
+                <span class="film-duration"><%= opera.durata %> min</span>
+              </div>
             </div>
           </article>
         <% }); %>

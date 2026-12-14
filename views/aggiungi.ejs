@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#0a0a0c">
   <title><%= titoloPagina %></title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -18,12 +18,17 @@
     </nav>
 
     <header class="page-header">
-      <p class="eyebrow"><span></span> Allarga la collezione</p>
-      <h1>Ogni grande storia<br>merita un <em>posto.</em></h1>
-      <p>Aggiungi i dettagli del film e fallo entrare nella cineteca.</p>
+      <p class="eyebrow"><span></span> Il tuo contributo, per sempre</p>
+      <h1>Il prossimo<br>titolo lo <em>scegli tu.</em></h1>
+      <p>Ogni grande collezione comincia da una storia. Aggiungi la tua.</p>
     </header>
 
     <form class="form-film" action="/aggiungi" method="post">
+      <div class="form-intro">
+        <span class="form-step">01 <i>/</i> 08</span>
+        <span data-form-progress aria-live="polite">La scheda prende forma</span>
+        <div class="form-progress-track" aria-hidden="true"><span data-progress-bar></span></div>
+      </div>
       <div class="campo-form">
         <label for="titolo">Titolo</label>
         <input type="text" id="titolo" name="titolo" required>
@@ -64,8 +69,9 @@
         <input type="text" id="casaCinematografica" name="casaCinematografica" required>
       </div>
 
-      <button class="button button-primary" type="submit">Aggiungi film <span aria-hidden="true">→</span></button>
+      <button class="button button-primary" type="submit">Aggiungi alla collezione <span aria-hidden="true">↗</span></button>
     </form>
   </main>
+  <script src="/js/interactions.js" defer></script>
 </body>
 </html>

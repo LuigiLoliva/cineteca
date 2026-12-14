@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#090b10">
+	<meta name="theme-color" content="#0a0a0c">
 	<title><%= typeof film !== 'undefined' && film ? (film.titolo || film.title || film.nome || 'Dettagli film') : 'Film non trovato' %> | Cineteca</title>
 	<link rel="stylesheet" href="/css/style.css">
 </head>
@@ -24,7 +24,12 @@
 					<% if (film.locandina || film.poster || film.immagine) { %>
 						<img class="poster" src="<%= film.locandina || film.poster || film.immagine %>" alt="Locandina di <%= film.titolo || film.title || film.nome || 'film' %>">
 					<% } else { %>
-						<div class="placeholder">Locandina non disponibile</div>
+						<div class="placeholder">
+							<span class="placeholder-kicker">CINETECA · ARCHIVIO</span>
+							<span class="placeholder-title"><%= film.titolo || film.title || film.nome || 'Titolo non disponibile' %></span>
+							<span class="placeholder-mark" aria-hidden="true">✳</span>
+							<span class="placeholder-caption">UN FILM DA RISCOPRIRE</span>
+						</div>
 					<% } %>
 				</div>
 				<div>
@@ -61,5 +66,6 @@
 			<section class="missing"><h1>Film non trovato</h1><p>Il film richiesto non è disponibile.</p></section>
 		<% } %>
 	</main>
+	<script src="/js/interactions.js" defer></script>
 </body>
 </html>

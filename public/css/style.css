@@ -1250,3 +1250,6074 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Editorial cinema refresh */
+:root {
+  --background: #0a0a0c;
+  --surface: #111114;
+  --surface-raised: #19191d;
+  --line: rgba(255, 255, 255, 0.1);
+  --muted: #a4a0a0;
+  --text: #f5f1eb;
+  --accent: #ee684c;
+  --accent-light: #ffad87;
+  --content-width: 1280px;
+  color: var(--text);
+  background: var(--background);
+}
+
+::selection {
+  color: #141011;
+  background: #ffad87;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 78% 6%, rgba(119, 45, 37, 0.18), transparent 34rem),
+    radial-gradient(ellipse at 8% 44%, rgba(60, 54, 75, 0.08), transparent 38rem),
+    var(--background);
+}
+
+body::before {
+  opacity: 0.08;
+}
+
+.home,
+.page,
+.wrap {
+  width: min(var(--content-width), calc(100% - 72px));
+}
+
+.site-nav {
+  min-height: 82px;
+  position: relative;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.site-nav::after {
+  width: 28%;
+  height: 1px;
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 151, 115, 0.65));
+}
+
+.brand {
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+}
+
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  color: #171112;
+  background: linear-gradient(145deg, #ffd1ad, #ed684d 72%);
+  box-shadow: 0 4px 24px rgba(238, 104, 76, 0.25);
+}
+
+.site-nav-links {
+  gap: 30px;
+}
+
+.site-nav-links > a {
+  color: #c8c2bd;
+  font-size: 12px;
+  transition: color 220ms ease, background 220ms ease, border-color 220ms ease;
+}
+
+.site-nav-links > .nav-cta {
+  padding: 11px 16px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.site-nav-links > .nav-cta:hover {
+  color: #181112;
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+}
+
+.hero {
+  min-height: min(760px, calc(100svh - 170px));
+  grid-template-columns: 0.93fr 1.07fr;
+  gap: clamp(24px, 5vw, 72px);
+  padding: 38px 0 42px;
+}
+
+.hero-copy {
+  padding: 10px 0 26px;
+}
+
+.eyebrow {
+  gap: 12px;
+  color: #bdb5b0;
+  font-size: 10px;
+  letter-spacing: 2.2px;
+}
+
+.eyebrow > span {
+  width: 28px;
+  height: 1px;
+  background: var(--accent-light);
+  box-shadow: 0 0 18px rgba(255, 173, 135, 0.8);
+}
+
+.hero h1 {
+  max-width: 660px;
+  font-size: clamp(62px, 8vw, 112px);
+  font-weight: 680;
+  letter-spacing: -0.085em;
+  line-height: 0.87;
+}
+
+.hero h1 em,
+.page-header h1 em {
+  color: #f28a69;
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 390px;
+  margin-top: 28px;
+  color: #aaa5a2;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  gap: 24px;
+  margin-top: 35px;
+}
+
+.button {
+  min-height: 50px;
+  padding: 0 21px;
+  border-radius: 999px;
+  transition:
+    color 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.button-primary {
+  color: #1b1110;
+  background: linear-gradient(120deg, #ffc19c, #ed7557);
+  box-shadow: 0 8px 26px rgba(238, 104, 76, 0.18);
+}
+
+.button-primary:hover {
+  color: #1b1110;
+  background: #ffd0b5;
+  box-shadow: 0 12px 32px rgba(238, 104, 76, 0.3);
+  transform: translateY(-3px);
+}
+
+.text-link {
+  color: #e2d9d3;
+  transition: color 180ms ease;
+}
+
+.text-link:hover {
+  color: var(--accent-light);
+}
+
+.hero-art {
+  min-height: min(670px, calc(100svh - 170px));
+  overflow: hidden;
+}
+
+.hero-art::before {
+  width: min(530px, 90%);
+  aspect-ratio: 1;
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(255, 214, 188, 0.08);
+  border-radius: 50%;
+  box-shadow: 0 0 100px rgba(207, 87, 60, 0.1), inset 0 0 90px rgba(255, 255, 255, 0.018);
+  transform: translate(calc(var(--pointer-x, 0) * -14px), calc(var(--pointer-y, 0) * -14px));
+  transition: transform 450ms ease-out;
+}
+
+.hero-orbit {
+  width: min(480px, 83%);
+  border-color: rgba(255, 197, 164, 0.14);
+  box-shadow: 0 0 120px rgba(229, 94, 65, 0.1), inset 0 0 90px rgba(229, 94, 65, 0.05);
+  transform: translate(calc(var(--pointer-x, 0) * 9px), calc(var(--pointer-y, 0) * 9px));
+}
+
+.hero-orbit-inner {
+  width: min(340px, 62%);
+  animation-duration: 14s;
+  animation-direction: alternate-reverse;
+}
+
+.hero-frame {
+  width: min(360px, 69%);
+  padding: clamp(17px, 2.4vw, 26px);
+  border: 1px solid rgba(255, 235, 220, 0.28);
+  border-radius: 3px;
+  background:
+    linear-gradient(155deg, rgba(7, 7, 10, 0.14), rgba(7, 7, 10, 0.82)),
+    radial-gradient(ellipse at 55% 40%, rgba(253, 189, 111, 0.95), transparent 13%),
+    radial-gradient(ellipse at 50% 48%, rgba(228, 87, 55, 0.82), transparent 37%),
+    radial-gradient(ellipse at 48% 68%, rgba(80, 90, 133, 0.68), transparent 54%),
+    linear-gradient(145deg, #50313e, #20202b 58%, #101014);
+  box-shadow: 0 44px 110px rgba(0, 0, 0, 0.72), 0 0 100px rgba(226, 95, 63, 0.18);
+  transform:
+    perspective(1000px)
+    rotateY(calc(var(--pointer-x, 0) * -5deg))
+    rotateX(calc(var(--pointer-y, 0) * 5deg))
+    rotate(3deg);
+  transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 500ms ease;
+}
+
+.hero-frame::before {
+  opacity: 0.35;
+  background:
+    linear-gradient(113deg, transparent 12%, rgba(255, 222, 194, 0.1) 12.2%, transparent 13%),
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(255, 255, 255, 0.025) 5px);
+}
+
+.hero-frame::after {
+  width: 71%;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 21%;
+  right: -17%;
+  z-index: -1;
+  content: "";
+  border: 1px solid rgba(255, 237, 214, 0.36);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(255, 198, 143, 0.2), inset 0 0 24px rgba(255, 197, 145, 0.13);
+}
+
+.hero-art:hover .hero-frame {
+  box-shadow: 0 52px 120px rgba(0, 0, 0, 0.76), 0 0 110px rgba(255, 100, 67, 0.25);
+}
+
+.hero-frame-top,
+.hero-frame-bottom {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 241, 228, 0.8);
+  font-size: 8px;
+  letter-spacing: 1.7px;
+}
+
+.hero-frame-title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(24px, 3.4vw, 40px);
+  letter-spacing: -2.2px;
+  line-height: 0.9;
+}
+
+.hero-frame-title em {
+  color: #ffc391;
+}
+
+.hero-light {
+  width: 72%;
+  top: 19%;
+  left: 16%;
+  background: rgba(255, 150, 88, 0.3);
+  filter: blur(55px);
+}
+
+.hero-index {
+  right: 1%;
+  bottom: 7%;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #bcb2ac;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.hero-index strong {
+  color: var(--text);
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.hero-index > span {
+  color: #827a76;
+}
+
+.hero-art-note {
+  position: absolute;
+  top: 13%;
+  left: 2%;
+  color: rgba(238, 221, 210, 0.52);
+  font-size: 8px;
+  letter-spacing: 1.6px;
+  line-height: 1.8;
+}
+
+.home-footer {
+  min-height: 88px;
+  gap: 28px;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.home-stat {
+  gap: 11px;
+}
+
+.home-stat strong {
+  color: var(--accent-light);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.home-stat span,
+.home-footer p,
+.home-footer > a {
+  color: #a8a09c;
+  font-size: 11px;
+  letter-spacing: 0.25px;
+}
+
+.home-footer > a {
+  transition: color 180ms ease;
+}
+
+.home-footer > a:hover {
+  color: var(--accent-light);
+}
+
+.page {
+  padding-bottom: 90px;
+}
+
+.page .site-nav {
+  margin-bottom: clamp(54px, 8vw, 92px);
+}
+
+.page-header {
+  max-width: 790px;
+  margin-bottom: 32px;
+}
+
+.page-header .eyebrow {
+  justify-content: flex-start;
+  margin-bottom: 22px;
+}
+
+.eyebrow > .eyebrow-index {
+  width: auto;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  flex: 0 0 max-content;
+  color: #766e6c;
+  font-size: 9px;
+  background: none;
+  box-shadow: none;
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+.page-header h1 {
+  font-size: clamp(54px, 8vw, 92px);
+  font-weight: 650;
+  letter-spacing: -0.08em;
+  line-height: 0.92;
+}
+
+.page-header > p:not(.eyebrow) {
+  max-width: 480px;
+  margin-top: 19px;
+  color: #a6a0a0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.catalog-tools {
+  margin: 38px 0 51px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ricerca {
+  width: min(620px, 100%);
+  max-width: 620px;
+  margin: 0;
+}
+
+.ricerca:focus-within {
+  border-color: rgba(255, 173, 135, 0.58);
+  box-shadow: 0 0 0 4px rgba(238, 104, 76, 0.08);
+}
+
+.ricerca .search-icon {
+  padding-left: 14px;
+  color: #a9a09b;
+  font-size: 22px;
+}
+
+.ricerca input {
+  min-height: 48px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.ricerca input::placeholder {
+  color: #777274;
+}
+
+.ricerca .button {
+  width: 43px;
+  min-height: 43px;
+  padding: 0;
+  color: #1b1110;
+  font-size: 18px;
+}
+
+.ricerca .button > span {
+  font-size: 18px;
+}
+
+.sort-control {
+  min-height: 54px;
+  padding: 7px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.sort-control > span {
+  color: #8d8581;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.sort-control select {
+  min-width: 126px;
+  color: #e7dfd9;
+  font: inherit;
+  font-size: 11px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+.sort-control option {
+  color: #f6f1eb;
+  background: #171518;
+}
+
+.collection-heading {
+  margin-bottom: 17px;
+  align-items: flex-end;
+}
+
+.section-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: #8d7770;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.8px;
+}
+
+.collection-heading h2 {
+  font-size: clamp(19px, 2.3vw, 25px);
+  font-weight: 580;
+  letter-spacing: -0.8px;
+}
+
+.result-count {
+  color: #928a86;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.genre-filters {
+  margin: 0 0 27px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.genre-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.genre-chip {
+  min-height: 35px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: #b6aeaa;
+  font: inherit;
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.genre-chip:hover {
+  color: white;
+  border-color: rgba(255, 173, 135, 0.4);
+  transform: translateY(-1px);
+}
+
+.genre-chip.is-active {
+  color: #201312;
+  background: linear-gradient(120deg, #ffc19c, #ed7557);
+  border-color: transparent;
+}
+
+.genre-chip > span {
+  font-size: 9px;
+  opacity: 0.68;
+}
+
+.catalogo {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 35px 20px;
+}
+
+.film-card {
+  transition: opacity 450ms ease, transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.js-ready .film-card,
+.js-ready .page-header,
+.js-ready .form-film,
+.js-ready .film {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js-ready .film-card.is-visible,
+.js-ready .page-header.is-visible,
+.js-ready .form-film.is-visible,
+.js-ready .film.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.film-card[hidden] {
+  display: none;
+}
+
+.film-poster {
+  min-height: 0;
+  aspect-ratio: 0.73;
+  padding: 17px;
+  border-color: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 450ms ease,
+    border-color 450ms ease;
+}
+
+.film-poster::before,
+.film-poster::after {
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 400ms ease;
+}
+
+.film-poster::after {
+  background:
+    linear-gradient(180deg, rgba(6, 6, 9, 0.02) 10%, rgba(6, 6, 9, 0.08) 37%, rgba(6, 6, 9, 0.88) 100%),
+    linear-gradient(128deg, transparent 23%, rgba(255, 255, 255, 0.12) 23.2%, transparent 24%);
+}
+
+.film-poster-0 {
+  background:
+    radial-gradient(ellipse at 67% 31%, rgba(253, 169, 91, 0.95), transparent 8%),
+    radial-gradient(ellipse at 67% 34%, rgba(234, 104, 63, 0.6), transparent 23%),
+    radial-gradient(ellipse at 45% 75%, rgba(46, 112, 156, 0.58), transparent 37%),
+    linear-gradient(145deg, #17344b, #10131d 58%, #090b11);
+}
+
+.film-poster-0::before {
+  width: 86%;
+  top: 13%;
+  right: -15%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 216, 177, 0.62);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, rgba(255, 224, 172, 0.92), rgba(235, 123, 80, 0.4) 47%, rgba(25, 33, 54, 0.08) 71%);
+  box-shadow: 0 0 35px rgba(255, 163, 98, 0.2);
+  filter: none;
+}
+
+.film-poster-1 {
+  background:
+    radial-gradient(ellipse at 54% 30%, rgba(231, 197, 125, 0.75), transparent 9%),
+    linear-gradient(90deg, transparent 38%, rgba(10, 19, 16, 0.55) 39% 43%, transparent 44%),
+    linear-gradient(155deg, #425446, #1d2926 52%, #111417);
+}
+
+.film-poster-1::before {
+  width: 55%;
+  top: 12%;
+  right: 23%;
+  aspect-ratio: 0.8;
+  border: 1px solid rgba(223, 204, 151, 0.38);
+  border-radius: 48% 48% 0 0;
+  background: linear-gradient(180deg, rgba(238, 210, 139, 0.45), rgba(59, 82, 69, 0.04) 67%);
+  filter: none;
+}
+
+.film-poster-2 {
+  background:
+    linear-gradient(0deg, transparent 37%, rgba(14, 18, 31, 0.92) 38% 40%, transparent 41%),
+    repeating-linear-gradient(90deg, transparent 0 20px, rgba(193, 223, 224, 0.11) 21px, transparent 22px 39px),
+    radial-gradient(ellipse at 52% 25%, rgba(110, 211, 210, 0.65), transparent 35%),
+    linear-gradient(150deg, #284b61, #222638 58%, #111319);
+}
+
+.film-poster-2::before {
+  width: 82%;
+  top: 22%;
+  right: 9%;
+  aspect-ratio: 1.3;
+  border: 1px solid rgba(196, 241, 236, 0.34);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(185, 241, 227, 0.24), rgba(61, 123, 148, 0.11) 52%, transparent 70%);
+  filter: none;
+}
+
+.film-poster-3 {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 198, 119, 0.72), transparent 16%),
+    linear-gradient(90deg, transparent 49%, rgba(28, 17, 22, 0.5) 50% 51%, transparent 52%),
+    linear-gradient(145deg, #744239, #39252a 54%, #151317);
+}
+
+.film-poster-3::before {
+  width: 75%;
+  top: 9%;
+  right: 10%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 219, 171, 0.42);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 208, 132, 0.58), rgba(199, 110, 78, 0.14) 57%, transparent 70%);
+  filter: none;
+}
+
+.film-poster-4 {
+  background:
+    linear-gradient(90deg, transparent 28%, rgba(11, 12, 14, 0.45) 29% 30%, transparent 31% 68%, rgba(11, 12, 14, 0.48) 69% 70%, transparent 71%),
+    radial-gradient(ellipse at 50% 35%, rgba(230, 160, 82, 0.78), transparent 25%),
+    linear-gradient(145deg, #6d3c36, #39242a 58%, #151316);
+}
+
+.film-poster-4::before {
+  width: 70%;
+  top: 11%;
+  right: 13%;
+  aspect-ratio: 0.86;
+  border: 1px solid rgba(255, 226, 187, 0.34);
+  background: linear-gradient(150deg, rgba(255, 229, 179, 0.25), rgba(30, 22, 26, 0.05));
+  filter: none;
+}
+
+.film-poster-5 {
+  background:
+    linear-gradient(0deg, transparent 36%, rgba(13, 19, 14, 0.84) 37% 40%, transparent 41%),
+    repeating-linear-gradient(90deg, transparent 0 25px, rgba(229, 221, 174, 0.11) 26px, transparent 27px 48px),
+    radial-gradient(ellipse at 56% 26%, rgba(222, 220, 164, 0.62), transparent 34%),
+    linear-gradient(145deg, #56624d, #30342f 57%, #171a18);
+}
+
+.film-poster-5::before {
+  width: 86%;
+  top: 14%;
+  right: 7%;
+  aspect-ratio: 1.25;
+  border: 1px solid rgba(232, 232, 195, 0.38);
+  background: linear-gradient(180deg, rgba(225, 228, 178, 0.18), rgba(28, 34, 28, 0.06));
+  filter: none;
+}
+
+.film-poster-6 {
+  background:
+    radial-gradient(ellipse at 72% 25%, rgba(229, 168, 104, 0.7), transparent 13%),
+    linear-gradient(90deg, transparent 34%, rgba(15, 23, 24, 0.58) 35% 36%, transparent 37% 69%, rgba(15, 23, 24, 0.55) 70% 71%, transparent 72%),
+    linear-gradient(145deg, #4b5a56, #293238 57%, #12171a);
+}
+
+.film-poster-6::before {
+  width: 78%;
+  top: 13%;
+  right: 10%;
+  aspect-ratio: 0.9;
+  border: 1px solid rgba(223, 213, 173, 0.34);
+  background: linear-gradient(145deg, rgba(209, 195, 147, 0.28), rgba(27, 35, 38, 0.08));
+  filter: none;
+}
+
+.poster-number,
+.poster-genre,
+.poster-director {
+  position: relative;
+  z-index: 1;
+  font-size: 8px;
+  letter-spacing: 1.9px;
+}
+
+.poster-number {
+  color: rgba(255, 246, 232, 0.7);
+}
+
+.poster-copy {
+  position: relative;
+  z-index: 1;
+  gap: 9px;
+}
+
+.poster-genre {
+  color: #ffc09d;
+}
+
+.poster-title {
+  font-size: clamp(22px, 2.5vw, 33px);
+  font-weight: 680;
+  letter-spacing: -1.3px;
+  line-height: 0.98;
+}
+
+.poster-director {
+  color: rgba(255, 244, 232, 0.68);
+}
+
+.poster-open {
+  z-index: 2;
+  opacity: 0.72;
+  transform: translate(0);
+  transition: opacity 200ms ease, background 200ms ease, transform 200ms ease;
+}
+
+.film-poster:hover,
+.film-poster:focus-visible {
+  border-color: rgba(255, 191, 157, 0.64);
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.5), 0 0 38px rgba(239, 112, 79, 0.1);
+  transform: translateY(-8px) rotate(-0.6deg);
+}
+
+.film-poster:hover .poster-open,
+.film-poster:focus-visible .poster-open {
+  opacity: 1;
+  background: rgba(238, 104, 76, 0.9);
+  transform: translate(0) scale(1.05);
+}
+
+.film-card-info {
+  padding-top: 15px;
+}
+
+.film-card-info h3 {
+  font-size: 13px;
+  letter-spacing: -0.2px;
+}
+
+.film-card-info h3 a {
+  transition: color 180ms ease;
+}
+
+.film-card-info p {
+  color: #8f8986;
+  font-size: 10px;
+}
+
+.film-year,
+.film-duration {
+  color: #9c9390;
+  font-size: 10px;
+}
+
+.nessun-risultato {
+  padding: 32px;
+  color: #c4bcb7;
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+}
+
+.nessun-risultato[hidden] {
+  display: none;
+}
+
+.form-film {
+  max-width: 810px;
+  gap: 24px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 55%),
+    rgba(17, 17, 20, 0.84);
+  border-color: rgba(255, 255, 255, 0.13);
+  border-radius: 7px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.22);
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.form-film:focus-within {
+  border-color: rgba(255, 173, 135, 0.27);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28), 0 0 50px rgba(238, 104, 76, 0.045);
+}
+
+.form-intro {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px 14px;
+  color: #aaa09b;
+  font-size: 10px;
+}
+
+.form-step {
+  color: var(--accent-light);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+.form-step i {
+  color: #6c625f;
+  font-style: normal;
+}
+
+.form-progress-track {
+  height: 2px;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-progress-track > span {
+  width: 0;
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #b94332, #ffc19c);
+  box-shadow: 0 0 15px rgba(255, 145, 107, 0.5);
+  transition: width 350ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.campo-form {
+  gap: 9px;
+}
+
+.campo-form label {
+  color: #d7ceca;
+  font-size: 11px;
+  transition: color 180ms ease;
+}
+
+.campo-form:focus-within label {
+  color: var(--accent-light);
+}
+
+.campo-form input,
+.campo-form textarea {
+  min-height: 47px;
+  padding: 13px 14px;
+  background: rgba(7, 7, 9, 0.58);
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.campo-form input:hover,
+.campo-form textarea:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.campo-form input:focus,
+.campo-form textarea:focus {
+  border-color: rgba(255, 173, 135, 0.72);
+  box-shadow: 0 0 0 4px rgba(238, 104, 76, 0.08);
+}
+
+.campo-form textarea {
+  min-height: 160px;
+}
+
+.form-film button {
+  margin-top: 3px;
+}
+
+.wrap {
+  gap: 22px;
+}
+
+.wrap .site-nav {
+  margin-bottom: 8px;
+}
+
+.back {
+  padding: 8px 0;
+  color: #a8a09c;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.back:hover {
+  color: var(--accent-light);
+  transform: translateX(-3px);
+}
+
+.film {
+  margin-top: 7px;
+  grid-template-columns: minmax(240px, 370px) 1fr;
+  gap: clamp(30px, 6vw, 78px);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 52%),
+    rgba(17, 17, 20, 0.76);
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.26);
+}
+
+.poster,
+.placeholder {
+  min-height: 440px;
+  border-radius: 4px;
+}
+
+.placeholder {
+  position: relative;
+  overflow: hidden;
+  align-content: space-between;
+  justify-items: start;
+  color: #fff0df;
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 62% 35%, rgba(250, 168, 103, 0.75), transparent 12%),
+    radial-gradient(ellipse at 53% 44%, rgba(216, 82, 57, 0.6), transparent 36%),
+    linear-gradient(145deg, #50313e, #23212a 58%, #101115);
+  border-color: rgba(255, 255, 255, 0.17);
+}
+
+.placeholder::before {
+  width: 70%;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 18%;
+  right: -12%;
+  content: "";
+  border: 1px solid rgba(255, 234, 209, 0.42);
+  border-radius: 50%;
+  box-shadow: 0 0 42px rgba(255, 174, 111, 0.15), inset 0 0 34px rgba(255, 174, 111, 0.09);
+}
+
+.placeholder-kicker,
+.placeholder-caption {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 234, 216, 0.73);
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 1.7px;
+}
+
+.placeholder-title {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5vw, 48px);
+  font-style: italic;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.placeholder-mark {
+  position: absolute;
+  top: 42%;
+  left: 12%;
+  color: rgba(255, 224, 191, 0.58);
+  font-size: 40px;
+  animation: slow-turn 18s linear infinite;
+}
+
+@keyframes slow-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.label {
+  color: var(--accent-light);
+  letter-spacing: 2px;
+}
+
+.film h1 {
+  margin: 14px 0 21px;
+  font-size: clamp(38px, 5vw, 66px);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+}
+
+.fact {
+  padding: 8px 12px;
+  color: #ffc09d;
+  background: rgba(238, 104, 76, 0.09);
+  border-color: rgba(238, 104, 76, 0.2);
+  border-radius: 999px;
+}
+
+.film h2 {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+
+.description {
+  color: #b4adab;
+  line-height: 1.9;
+}
+
+.credits {
+  gap: 20px;
+}
+
+.credit-label {
+  color: #897f7c;
+}
+
+.missing {
+  padding: 58px 25px;
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+
+@media (max-width: 1000px) {
+  .catalogo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 62px);
+  }
+}
+
+@media (max-width: 760px) {
+  .home,
+  .page,
+  .wrap {
+    width: calc(100% - 40px);
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr 0.86fr;
+    gap: 10px;
+    padding: 62px 0 36px;
+  }
+
+  .hero h1 {
+    font-size: clamp(52px, 9vw, 76px);
+  }
+
+  .hero-art {
+    min-height: 430px;
+  }
+
+  .hero-frame {
+    width: min(300px, 77%);
+  }
+
+  .catalogo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home,
+  .page,
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .site-nav {
+    min-height: 70px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 1.7px;
+  }
+
+  .brand-mark {
+    width: 31px;
+    height: 31px;
+  }
+
+  .site-nav-links {
+    gap: 12px;
+  }
+
+  .site-nav-links > a {
+    font-size: 10px;
+  }
+
+  .site-nav-links > .nav-cta {
+    padding: 9px 11px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 56px 0 20px;
+  }
+
+  .hero-copy {
+    padding-bottom: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(57px, 14vw, 78px);
+  }
+
+  .hero-description {
+    max-width: 350px;
+    font-size: 14px;
+  }
+
+  .hero-art {
+    min-height: 400px;
+    margin-top: -5px;
+  }
+
+  .hero-frame {
+    width: min(275px, 66%);
+  }
+
+  .hero-art-note {
+    top: 11%;
+  }
+
+  .home-footer {
+    min-height: 74px;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 0;
+  }
+
+  .home-footer p {
+    display: none;
+  }
+
+  .home-footer > a {
+    margin-left: auto;
+  }
+
+  .page .site-nav {
+    margin-bottom: 54px;
+  }
+
+  .page-header h1 {
+    font-size: clamp(52px, 13vw, 70px);
+  }
+
+  .catalog-tools {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    margin: 30px 0 42px;
+  }
+
+  .sort-control {
+    min-height: 48px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sort-control select {
+    text-align: right;
+  }
+
+  .catalogo {
+    gap: 24px 12px;
+  }
+
+  .film-poster {
+    padding: 12px;
+  }
+
+  .poster-title {
+    font-size: clamp(19px, 5.2vw, 26px);
+  }
+
+  .film-card-info {
+    gap: 6px;
+  }
+
+  .film-card-info h3 {
+    font-size: 11px;
+  }
+
+  .film-card-meta {
+    gap: 3px;
+  }
+
+  .form-film {
+    grid-template-columns: 1fr;
+    padding: 21px;
+  }
+
+  .campo-form:last-of-type,
+  .form-film button {
+    grid-column: auto;
+  }
+
+  .wrap {
+    padding-top: 18px;
+  }
+
+  .wrap .site-nav {
+    margin-bottom: 5px;
+  }
+
+  .film {
+    grid-template-columns: 1fr;
+    padding: 19px;
+  }
+
+  .poster,
+  .placeholder {
+    min-height: 330px;
+    max-height: 480px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-nav-links {
+    gap: 8px;
+  }
+
+  .site-nav-links > .nav-cta {
+    padding: 8px;
+  }
+
+  .site-nav-links > .nav-cta span {
+    display: none;
+  }
+
+  .catalogo {
+    grid-template-columns: 1fr;
+  }
+
+  .film-poster {
+    aspect-ratio: 0.82;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder-mark {
+    animation: none;
+  }
+}
+
+.film-poster-6 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(105.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(152.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(105.0, 43%, 30%), hsl(152.0, 32%, 17%) 58%, hsl(288.0, 28%, 8%));
+  --poster-accent: hsl(114.0, 86%, 79%);
+}
+
+.film-poster-6::before {
+  background: radial-gradient(circle, hsla(105.0, 92%, 74%, .78), hsla(152.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-6::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(105.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-6 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-6 .poster-open {
+  border-color: hsla(105.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(105.0, 80%, 55%, .24);
+}
+
+.film-poster-6 .poster-title {
+  text-shadow: 0 2px 22px hsla(105.0, 90%, 8%, .86);
+}
+.film-poster-7 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(242.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(289.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(242.6, 43%, 30%), hsl(289.6, 32%, 17%) 58%, hsl(65.6, 28%, 8%));
+  --poster-accent: hsl(251.6, 86%, 79%);
+}
+
+.film-poster-7::before {
+  background: radial-gradient(circle, hsla(242.6, 92%, 74%, .78), hsla(289.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-7::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(242.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-7 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-7 .poster-open {
+  border-color: hsla(242.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(242.6, 80%, 55%, .24);
+}
+
+.film-poster-7 .poster-title {
+  text-shadow: 0 2px 22px hsla(242.6, 90%, 8%, .86);
+}
+.film-poster-8 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(20.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(67.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(20.1, 43%, 30%), hsl(67.1, 32%, 17%) 58%, hsl(203.1, 28%, 8%));
+  --poster-accent: hsl(29.1, 86%, 79%);
+}
+
+.film-poster-8::before {
+  background: radial-gradient(circle, hsla(20.1, 92%, 74%, .78), hsla(67.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-8::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(20.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-8 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-8 .poster-open {
+  border-color: hsla(20.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(20.1, 80%, 55%, .24);
+}
+
+.film-poster-8 .poster-title {
+  text-shadow: 0 2px 22px hsla(20.1, 90%, 8%, .86);
+}
+.film-poster-9 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(157.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(204.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(157.6, 43%, 30%), hsl(204.6, 32%, 17%) 58%, hsl(340.6, 28%, 8%));
+  --poster-accent: hsl(166.6, 86%, 79%);
+}
+
+.film-poster-9::before {
+  background: radial-gradient(circle, hsla(157.6, 92%, 74%, .78), hsla(204.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-9::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(157.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-9 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-9 .poster-open {
+  border-color: hsla(157.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(157.6, 80%, 55%, .24);
+}
+
+.film-poster-9 .poster-title {
+  text-shadow: 0 2px 22px hsla(157.6, 90%, 8%, .86);
+}
+.film-poster-10 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(295.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(342.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(295.1, 43%, 30%), hsl(342.1, 32%, 17%) 58%, hsl(118.1, 28%, 8%));
+  --poster-accent: hsl(304.1, 86%, 79%);
+}
+
+.film-poster-10::before {
+  background: radial-gradient(circle, hsla(295.1, 92%, 74%, .78), hsla(342.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-10::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(295.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-10 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-10 .poster-open {
+  border-color: hsla(295.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(295.1, 80%, 55%, .24);
+}
+
+.film-poster-10 .poster-title {
+  text-shadow: 0 2px 22px hsla(295.1, 90%, 8%, .86);
+}
+.film-poster-11 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(72.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(119.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(72.6, 43%, 30%), hsl(119.6, 32%, 17%) 58%, hsl(255.6, 28%, 8%));
+  --poster-accent: hsl(81.6, 86%, 79%);
+}
+
+.film-poster-11::before {
+  background: radial-gradient(circle, hsla(72.6, 92%, 74%, .78), hsla(119.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-11::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(72.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-11 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-11 .poster-open {
+  border-color: hsla(72.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(72.6, 80%, 55%, .24);
+}
+
+.film-poster-11 .poster-title {
+  text-shadow: 0 2px 22px hsla(72.6, 90%, 8%, .86);
+}
+.film-poster-12 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(210.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(257.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(210.1, 43%, 30%), hsl(257.1, 32%, 17%) 58%, hsl(33.1, 28%, 8%));
+  --poster-accent: hsl(219.1, 86%, 79%);
+}
+
+.film-poster-12::before {
+  background: radial-gradient(circle, hsla(210.1, 92%, 74%, .78), hsla(257.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-12::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(210.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-12 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-12 .poster-open {
+  border-color: hsla(210.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(210.1, 80%, 55%, .24);
+}
+
+.film-poster-12 .poster-title {
+  text-shadow: 0 2px 22px hsla(210.1, 90%, 8%, .86);
+}
+.film-poster-13 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(347.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(34.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(347.6, 43%, 30%), hsl(34.6, 32%, 17%) 58%, hsl(170.6, 28%, 8%));
+  --poster-accent: hsl(356.6, 86%, 79%);
+}
+
+.film-poster-13::before {
+  background: radial-gradient(circle, hsla(347.6, 92%, 74%, .78), hsla(34.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-13::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(347.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-13 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-13 .poster-open {
+  border-color: hsla(347.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(347.6, 80%, 55%, .24);
+}
+
+.film-poster-13 .poster-title {
+  text-shadow: 0 2px 22px hsla(347.6, 90%, 8%, .86);
+}
+.film-poster-14 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(125.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(172.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(125.1, 43%, 30%), hsl(172.1, 32%, 17%) 58%, hsl(308.1, 28%, 8%));
+  --poster-accent: hsl(134.1, 86%, 79%);
+}
+
+.film-poster-14::before {
+  background: radial-gradient(circle, hsla(125.1, 92%, 74%, .78), hsla(172.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-14::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(125.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-14 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-14 .poster-open {
+  border-color: hsla(125.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(125.1, 80%, 55%, .24);
+}
+
+.film-poster-14 .poster-title {
+  text-shadow: 0 2px 22px hsla(125.1, 90%, 8%, .86);
+}
+.film-poster-15 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(262.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(309.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(262.6, 43%, 30%), hsl(309.6, 32%, 17%) 58%, hsl(85.6, 28%, 8%));
+  --poster-accent: hsl(271.6, 86%, 79%);
+}
+
+.film-poster-15::before {
+  background: radial-gradient(circle, hsla(262.6, 92%, 74%, .78), hsla(309.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-15::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(262.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-15 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-15 .poster-open {
+  border-color: hsla(262.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(262.6, 80%, 55%, .24);
+}
+
+.film-poster-15 .poster-title {
+  text-shadow: 0 2px 22px hsla(262.6, 90%, 8%, .86);
+}
+.film-poster-16 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(40.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(87.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(40.1, 43%, 30%), hsl(87.1, 32%, 17%) 58%, hsl(223.1, 28%, 8%));
+  --poster-accent: hsl(49.1, 86%, 79%);
+}
+
+.film-poster-16::before {
+  background: radial-gradient(circle, hsla(40.1, 92%, 74%, .78), hsla(87.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-16::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(40.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-16 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-16 .poster-open {
+  border-color: hsla(40.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(40.1, 80%, 55%, .24);
+}
+
+.film-poster-16 .poster-title {
+  text-shadow: 0 2px 22px hsla(40.1, 90%, 8%, .86);
+}
+.film-poster-17 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(177.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(224.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(177.6, 43%, 30%), hsl(224.6, 32%, 17%) 58%, hsl(0.6, 28%, 8%));
+  --poster-accent: hsl(186.6, 86%, 79%);
+}
+
+.film-poster-17::before {
+  background: radial-gradient(circle, hsla(177.6, 92%, 74%, .78), hsla(224.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-17::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(177.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-17 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-17 .poster-open {
+  border-color: hsla(177.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(177.6, 80%, 55%, .24);
+}
+
+.film-poster-17 .poster-title {
+  text-shadow: 0 2px 22px hsla(177.6, 90%, 8%, .86);
+}
+.film-poster-18 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(315.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(2.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(315.1, 43%, 30%), hsl(2.1, 32%, 17%) 58%, hsl(138.1, 28%, 8%));
+  --poster-accent: hsl(324.1, 86%, 79%);
+}
+
+.film-poster-18::before {
+  background: radial-gradient(circle, hsla(315.1, 92%, 74%, .78), hsla(2.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-18::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(315.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-18 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-18 .poster-open {
+  border-color: hsla(315.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(315.1, 80%, 55%, .24);
+}
+
+.film-poster-18 .poster-title {
+  text-shadow: 0 2px 22px hsla(315.1, 90%, 8%, .86);
+}
+.film-poster-19 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(92.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(139.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(92.7, 43%, 30%), hsl(139.7, 32%, 17%) 58%, hsl(275.7, 28%, 8%));
+  --poster-accent: hsl(101.7, 86%, 79%);
+}
+
+.film-poster-19::before {
+  background: radial-gradient(circle, hsla(92.7, 92%, 74%, .78), hsla(139.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-19::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(92.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-19 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-19 .poster-open {
+  border-color: hsla(92.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(92.7, 80%, 55%, .24);
+}
+
+.film-poster-19 .poster-title {
+  text-shadow: 0 2px 22px hsla(92.7, 90%, 8%, .86);
+}
+.film-poster-20 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(230.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(277.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(230.2, 43%, 30%), hsl(277.2, 32%, 17%) 58%, hsl(53.2, 28%, 8%));
+  --poster-accent: hsl(239.2, 86%, 79%);
+}
+
+.film-poster-20::before {
+  background: radial-gradient(circle, hsla(230.2, 92%, 74%, .78), hsla(277.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-20::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(230.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-20 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-20 .poster-open {
+  border-color: hsla(230.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(230.2, 80%, 55%, .24);
+}
+
+.film-poster-20 .poster-title {
+  text-shadow: 0 2px 22px hsla(230.2, 90%, 8%, .86);
+}
+.film-poster-21 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(7.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(54.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(7.7, 43%, 30%), hsl(54.7, 32%, 17%) 58%, hsl(190.7, 28%, 8%));
+  --poster-accent: hsl(16.7, 86%, 79%);
+}
+
+.film-poster-21::before {
+  background: radial-gradient(circle, hsla(7.7, 92%, 74%, .78), hsla(54.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-21::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(7.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-21 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-21 .poster-open {
+  border-color: hsla(7.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(7.7, 80%, 55%, .24);
+}
+
+.film-poster-21 .poster-title {
+  text-shadow: 0 2px 22px hsla(7.7, 90%, 8%, .86);
+}
+.film-poster-22 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(145.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(192.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(145.2, 43%, 30%), hsl(192.2, 32%, 17%) 58%, hsl(328.2, 28%, 8%));
+  --poster-accent: hsl(154.2, 86%, 79%);
+}
+
+.film-poster-22::before {
+  background: radial-gradient(circle, hsla(145.2, 92%, 74%, .78), hsla(192.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-22::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(145.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-22 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-22 .poster-open {
+  border-color: hsla(145.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(145.2, 80%, 55%, .24);
+}
+
+.film-poster-22 .poster-title {
+  text-shadow: 0 2px 22px hsla(145.2, 90%, 8%, .86);
+}
+.film-poster-23 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(282.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(329.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(282.7, 43%, 30%), hsl(329.7, 32%, 17%) 58%, hsl(105.7, 28%, 8%));
+  --poster-accent: hsl(291.7, 86%, 79%);
+}
+
+.film-poster-23::before {
+  background: radial-gradient(circle, hsla(282.7, 92%, 74%, .78), hsla(329.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-23::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(282.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-23 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-23 .poster-open {
+  border-color: hsla(282.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(282.7, 80%, 55%, .24);
+}
+
+.film-poster-23 .poster-title {
+  text-shadow: 0 2px 22px hsla(282.7, 90%, 8%, .86);
+}
+.film-poster-24 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(60.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(107.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(60.2, 43%, 30%), hsl(107.2, 32%, 17%) 58%, hsl(243.2, 28%, 8%));
+  --poster-accent: hsl(69.2, 86%, 79%);
+}
+
+.film-poster-24::before {
+  background: radial-gradient(circle, hsla(60.2, 92%, 74%, .78), hsla(107.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-24::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(60.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-24 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-24 .poster-open {
+  border-color: hsla(60.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(60.2, 80%, 55%, .24);
+}
+
+.film-poster-24 .poster-title {
+  text-shadow: 0 2px 22px hsla(60.2, 90%, 8%, .86);
+}
+.film-poster-25 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(197.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(244.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(197.7, 43%, 30%), hsl(244.7, 32%, 17%) 58%, hsl(20.7, 28%, 8%));
+  --poster-accent: hsl(206.7, 86%, 79%);
+}
+
+.film-poster-25::before {
+  background: radial-gradient(circle, hsla(197.7, 92%, 74%, .78), hsla(244.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-25::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(197.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-25 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-25 .poster-open {
+  border-color: hsla(197.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(197.7, 80%, 55%, .24);
+}
+
+.film-poster-25 .poster-title {
+  text-shadow: 0 2px 22px hsla(197.7, 90%, 8%, .86);
+}
+.film-poster-26 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(335.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(22.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(335.2, 43%, 30%), hsl(22.2, 32%, 17%) 58%, hsl(158.2, 28%, 8%));
+  --poster-accent: hsl(344.2, 86%, 79%);
+}
+
+.film-poster-26::before {
+  background: radial-gradient(circle, hsla(335.2, 92%, 74%, .78), hsla(22.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-26::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(335.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-26 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-26 .poster-open {
+  border-color: hsla(335.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(335.2, 80%, 55%, .24);
+}
+
+.film-poster-26 .poster-title {
+  text-shadow: 0 2px 22px hsla(335.2, 90%, 8%, .86);
+}
+.film-poster-27 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(112.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(159.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(112.7, 43%, 30%), hsl(159.7, 32%, 17%) 58%, hsl(295.7, 28%, 8%));
+  --poster-accent: hsl(121.7, 86%, 79%);
+}
+
+.film-poster-27::before {
+  background: radial-gradient(circle, hsla(112.7, 92%, 74%, .78), hsla(159.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-27::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(112.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-27 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-27 .poster-open {
+  border-color: hsla(112.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(112.7, 80%, 55%, .24);
+}
+
+.film-poster-27 .poster-title {
+  text-shadow: 0 2px 22px hsla(112.7, 90%, 8%, .86);
+}
+.film-poster-28 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(250.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(297.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(250.2, 43%, 30%), hsl(297.2, 32%, 17%) 58%, hsl(73.2, 28%, 8%));
+  --poster-accent: hsl(259.2, 86%, 79%);
+}
+
+.film-poster-28::before {
+  background: radial-gradient(circle, hsla(250.2, 92%, 74%, .78), hsla(297.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-28::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(250.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-28 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-28 .poster-open {
+  border-color: hsla(250.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(250.2, 80%, 55%, .24);
+}
+
+.film-poster-28 .poster-title {
+  text-shadow: 0 2px 22px hsla(250.2, 90%, 8%, .86);
+}
+.film-poster-29 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(27.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(74.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(27.7, 43%, 30%), hsl(74.7, 32%, 17%) 58%, hsl(210.7, 28%, 8%));
+  --poster-accent: hsl(36.7, 86%, 79%);
+}
+
+.film-poster-29::before {
+  background: radial-gradient(circle, hsla(27.7, 92%, 74%, .78), hsla(74.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-29::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(27.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-29 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-29 .poster-open {
+  border-color: hsla(27.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(27.7, 80%, 55%, .24);
+}
+
+.film-poster-29 .poster-title {
+  text-shadow: 0 2px 22px hsla(27.7, 90%, 8%, .86);
+}
+.film-poster-30 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(165.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(212.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(165.2, 43%, 30%), hsl(212.2, 32%, 17%) 58%, hsl(348.2, 28%, 8%));
+  --poster-accent: hsl(174.2, 86%, 79%);
+}
+
+.film-poster-30::before {
+  background: radial-gradient(circle, hsla(165.2, 92%, 74%, .78), hsla(212.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-30::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(165.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-30 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-30 .poster-open {
+  border-color: hsla(165.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(165.2, 80%, 55%, .24);
+}
+
+.film-poster-30 .poster-title {
+  text-shadow: 0 2px 22px hsla(165.2, 90%, 8%, .86);
+}
+.film-poster-31 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(302.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(349.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(302.7, 43%, 30%), hsl(349.7, 32%, 17%) 58%, hsl(125.7, 28%, 8%));
+  --poster-accent: hsl(311.7, 86%, 79%);
+}
+
+.film-poster-31::before {
+  background: radial-gradient(circle, hsla(302.7, 92%, 74%, .78), hsla(349.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-31::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(302.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-31 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-31 .poster-open {
+  border-color: hsla(302.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(302.7, 80%, 55%, .24);
+}
+
+.film-poster-31 .poster-title {
+  text-shadow: 0 2px 22px hsla(302.7, 90%, 8%, .86);
+}
+.film-poster-32 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(80.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(127.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(80.3, 43%, 30%), hsl(127.3, 32%, 17%) 58%, hsl(263.3, 28%, 8%));
+  --poster-accent: hsl(89.3, 86%, 79%);
+}
+
+.film-poster-32::before {
+  background: radial-gradient(circle, hsla(80.3, 92%, 74%, .78), hsla(127.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-32::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(80.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-32 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-32 .poster-open {
+  border-color: hsla(80.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(80.3, 80%, 55%, .24);
+}
+
+.film-poster-32 .poster-title {
+  text-shadow: 0 2px 22px hsla(80.3, 90%, 8%, .86);
+}
+.film-poster-33 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(217.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(264.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(217.8, 43%, 30%), hsl(264.8, 32%, 17%) 58%, hsl(40.8, 28%, 8%));
+  --poster-accent: hsl(226.8, 86%, 79%);
+}
+
+.film-poster-33::before {
+  background: radial-gradient(circle, hsla(217.8, 92%, 74%, .78), hsla(264.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-33::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(217.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-33 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-33 .poster-open {
+  border-color: hsla(217.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(217.8, 80%, 55%, .24);
+}
+
+.film-poster-33 .poster-title {
+  text-shadow: 0 2px 22px hsla(217.8, 90%, 8%, .86);
+}
+.film-poster-34 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(355.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(42.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(355.3, 43%, 30%), hsl(42.3, 32%, 17%) 58%, hsl(178.3, 28%, 8%));
+  --poster-accent: hsl(4.3, 86%, 79%);
+}
+
+.film-poster-34::before {
+  background: radial-gradient(circle, hsla(355.3, 92%, 74%, .78), hsla(42.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-34::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(355.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-34 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-34 .poster-open {
+  border-color: hsla(355.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(355.3, 80%, 55%, .24);
+}
+
+.film-poster-34 .poster-title {
+  text-shadow: 0 2px 22px hsla(355.3, 90%, 8%, .86);
+}
+.film-poster-35 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(132.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(179.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(132.8, 43%, 30%), hsl(179.8, 32%, 17%) 58%, hsl(315.8, 28%, 8%));
+  --poster-accent: hsl(141.8, 86%, 79%);
+}
+
+.film-poster-35::before {
+  background: radial-gradient(circle, hsla(132.8, 92%, 74%, .78), hsla(179.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-35::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(132.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-35 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-35 .poster-open {
+  border-color: hsla(132.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(132.8, 80%, 55%, .24);
+}
+
+.film-poster-35 .poster-title {
+  text-shadow: 0 2px 22px hsla(132.8, 90%, 8%, .86);
+}
+.film-poster-36 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(270.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(317.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(270.3, 43%, 30%), hsl(317.3, 32%, 17%) 58%, hsl(93.3, 28%, 8%));
+  --poster-accent: hsl(279.3, 86%, 79%);
+}
+
+.film-poster-36::before {
+  background: radial-gradient(circle, hsla(270.3, 92%, 74%, .78), hsla(317.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-36::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(270.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-36 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-36 .poster-open {
+  border-color: hsla(270.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(270.3, 80%, 55%, .24);
+}
+
+.film-poster-36 .poster-title {
+  text-shadow: 0 2px 22px hsla(270.3, 90%, 8%, .86);
+}
+.film-poster-37 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(47.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(94.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(47.8, 43%, 30%), hsl(94.8, 32%, 17%) 58%, hsl(230.8, 28%, 8%));
+  --poster-accent: hsl(56.8, 86%, 79%);
+}
+
+.film-poster-37::before {
+  background: radial-gradient(circle, hsla(47.8, 92%, 74%, .78), hsla(94.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-37::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(47.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-37 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-37 .poster-open {
+  border-color: hsla(47.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(47.8, 80%, 55%, .24);
+}
+
+.film-poster-37 .poster-title {
+  text-shadow: 0 2px 22px hsla(47.8, 90%, 8%, .86);
+}
+.film-poster-38 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(185.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(232.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(185.3, 43%, 30%), hsl(232.3, 32%, 17%) 58%, hsl(8.3, 28%, 8%));
+  --poster-accent: hsl(194.3, 86%, 79%);
+}
+
+.film-poster-38::before {
+  background: radial-gradient(circle, hsla(185.3, 92%, 74%, .78), hsla(232.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-38::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(185.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-38 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-38 .poster-open {
+  border-color: hsla(185.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(185.3, 80%, 55%, .24);
+}
+
+.film-poster-38 .poster-title {
+  text-shadow: 0 2px 22px hsla(185.3, 90%, 8%, .86);
+}
+.film-poster-39 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(322.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(9.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(322.8, 43%, 30%), hsl(9.8, 32%, 17%) 58%, hsl(145.8, 28%, 8%));
+  --poster-accent: hsl(331.8, 86%, 79%);
+}
+
+.film-poster-39::before {
+  background: radial-gradient(circle, hsla(322.8, 92%, 74%, .78), hsla(9.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-39::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(322.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-39 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-39 .poster-open {
+  border-color: hsla(322.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(322.8, 80%, 55%, .24);
+}
+
+.film-poster-39 .poster-title {
+  text-shadow: 0 2px 22px hsla(322.8, 90%, 8%, .86);
+}
+.film-poster-40 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(100.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(147.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(100.3, 43%, 30%), hsl(147.3, 32%, 17%) 58%, hsl(283.3, 28%, 8%));
+  --poster-accent: hsl(109.3, 86%, 79%);
+}
+
+.film-poster-40::before {
+  background: radial-gradient(circle, hsla(100.3, 92%, 74%, .78), hsla(147.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-40::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(100.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-40 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-40 .poster-open {
+  border-color: hsla(100.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(100.3, 80%, 55%, .24);
+}
+
+.film-poster-40 .poster-title {
+  text-shadow: 0 2px 22px hsla(100.3, 90%, 8%, .86);
+}
+.film-poster-41 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(237.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(284.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(237.8, 43%, 30%), hsl(284.8, 32%, 17%) 58%, hsl(60.8, 28%, 8%));
+  --poster-accent: hsl(246.8, 86%, 79%);
+}
+
+.film-poster-41::before {
+  background: radial-gradient(circle, hsla(237.8, 92%, 74%, .78), hsla(284.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-41::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(237.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-41 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-41 .poster-open {
+  border-color: hsla(237.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(237.8, 80%, 55%, .24);
+}
+
+.film-poster-41 .poster-title {
+  text-shadow: 0 2px 22px hsla(237.8, 90%, 8%, .86);
+}
+.film-poster-42 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(15.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(62.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(15.3, 43%, 30%), hsl(62.3, 32%, 17%) 58%, hsl(198.3, 28%, 8%));
+  --poster-accent: hsl(24.3, 86%, 79%);
+}
+
+.film-poster-42::before {
+  background: radial-gradient(circle, hsla(15.3, 92%, 74%, .78), hsla(62.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-42::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(15.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-42 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-42 .poster-open {
+  border-color: hsla(15.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(15.3, 80%, 55%, .24);
+}
+
+.film-poster-42 .poster-title {
+  text-shadow: 0 2px 22px hsla(15.3, 90%, 8%, .86);
+}
+.film-poster-43 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(152.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(199.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(152.8, 43%, 30%), hsl(199.8, 32%, 17%) 58%, hsl(335.8, 28%, 8%));
+  --poster-accent: hsl(161.8, 86%, 79%);
+}
+
+.film-poster-43::before {
+  background: radial-gradient(circle, hsla(152.8, 92%, 74%, .78), hsla(199.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-43::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(152.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-43 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-43 .poster-open {
+  border-color: hsla(152.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(152.8, 80%, 55%, .24);
+}
+
+.film-poster-43 .poster-title {
+  text-shadow: 0 2px 22px hsla(152.8, 90%, 8%, .86);
+}
+.film-poster-44 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(290.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(337.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(290.4, 43%, 30%), hsl(337.4, 32%, 17%) 58%, hsl(113.4, 28%, 8%));
+  --poster-accent: hsl(299.4, 86%, 79%);
+}
+
+.film-poster-44::before {
+  background: radial-gradient(circle, hsla(290.4, 92%, 74%, .78), hsla(337.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-44::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(290.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-44 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-44 .poster-open {
+  border-color: hsla(290.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(290.4, 80%, 55%, .24);
+}
+
+.film-poster-44 .poster-title {
+  text-shadow: 0 2px 22px hsla(290.4, 90%, 8%, .86);
+}
+.film-poster-45 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(67.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(114.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(67.9, 43%, 30%), hsl(114.9, 32%, 17%) 58%, hsl(250.9, 28%, 8%));
+  --poster-accent: hsl(76.9, 86%, 79%);
+}
+
+.film-poster-45::before {
+  background: radial-gradient(circle, hsla(67.9, 92%, 74%, .78), hsla(114.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-45::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(67.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-45 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-45 .poster-open {
+  border-color: hsla(67.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(67.9, 80%, 55%, .24);
+}
+
+.film-poster-45 .poster-title {
+  text-shadow: 0 2px 22px hsla(67.9, 90%, 8%, .86);
+}
+.film-poster-46 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(205.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(252.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(205.4, 43%, 30%), hsl(252.4, 32%, 17%) 58%, hsl(28.4, 28%, 8%));
+  --poster-accent: hsl(214.4, 86%, 79%);
+}
+
+.film-poster-46::before {
+  background: radial-gradient(circle, hsla(205.4, 92%, 74%, .78), hsla(252.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-46::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(205.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-46 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-46 .poster-open {
+  border-color: hsla(205.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(205.4, 80%, 55%, .24);
+}
+
+.film-poster-46 .poster-title {
+  text-shadow: 0 2px 22px hsla(205.4, 90%, 8%, .86);
+}
+.film-poster-47 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(342.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(29.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(342.9, 43%, 30%), hsl(29.9, 32%, 17%) 58%, hsl(165.9, 28%, 8%));
+  --poster-accent: hsl(351.9, 86%, 79%);
+}
+
+.film-poster-47::before {
+  background: radial-gradient(circle, hsla(342.9, 92%, 74%, .78), hsla(29.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-47::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(342.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-47 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-47 .poster-open {
+  border-color: hsla(342.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(342.9, 80%, 55%, .24);
+}
+
+.film-poster-47 .poster-title {
+  text-shadow: 0 2px 22px hsla(342.9, 90%, 8%, .86);
+}
+.film-poster-48 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(120.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(167.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(120.4, 43%, 30%), hsl(167.4, 32%, 17%) 58%, hsl(303.4, 28%, 8%));
+  --poster-accent: hsl(129.4, 86%, 79%);
+}
+
+.film-poster-48::before {
+  background: radial-gradient(circle, hsla(120.4, 92%, 74%, .78), hsla(167.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-48::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(120.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-48 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-48 .poster-open {
+  border-color: hsla(120.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(120.4, 80%, 55%, .24);
+}
+
+.film-poster-48 .poster-title {
+  text-shadow: 0 2px 22px hsla(120.4, 90%, 8%, .86);
+}
+.film-poster-49 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(257.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(304.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(257.9, 43%, 30%), hsl(304.9, 32%, 17%) 58%, hsl(80.9, 28%, 8%));
+  --poster-accent: hsl(266.9, 86%, 79%);
+}
+
+.film-poster-49::before {
+  background: radial-gradient(circle, hsla(257.9, 92%, 74%, .78), hsla(304.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-49::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(257.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-49 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-49 .poster-open {
+  border-color: hsla(257.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(257.9, 80%, 55%, .24);
+}
+
+.film-poster-49 .poster-title {
+  text-shadow: 0 2px 22px hsla(257.9, 90%, 8%, .86);
+}
+.film-poster-50 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(35.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(82.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(35.4, 43%, 30%), hsl(82.4, 32%, 17%) 58%, hsl(218.4, 28%, 8%));
+  --poster-accent: hsl(44.4, 86%, 79%);
+}
+
+.film-poster-50::before {
+  background: radial-gradient(circle, hsla(35.4, 92%, 74%, .78), hsla(82.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-50::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(35.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-50 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-50 .poster-open {
+  border-color: hsla(35.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(35.4, 80%, 55%, .24);
+}
+
+.film-poster-50 .poster-title {
+  text-shadow: 0 2px 22px hsla(35.4, 90%, 8%, .86);
+}
+.film-poster-51 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(172.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(219.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(172.9, 43%, 30%), hsl(219.9, 32%, 17%) 58%, hsl(355.9, 28%, 8%));
+  --poster-accent: hsl(181.9, 86%, 79%);
+}
+
+.film-poster-51::before {
+  background: radial-gradient(circle, hsla(172.9, 92%, 74%, .78), hsla(219.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-51::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(172.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-51 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-51 .poster-open {
+  border-color: hsla(172.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(172.9, 80%, 55%, .24);
+}
+
+.film-poster-51 .poster-title {
+  text-shadow: 0 2px 22px hsla(172.9, 90%, 8%, .86);
+}
+.film-poster-52 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(310.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(357.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(310.4, 43%, 30%), hsl(357.4, 32%, 17%) 58%, hsl(133.4, 28%, 8%));
+  --poster-accent: hsl(319.4, 86%, 79%);
+}
+
+.film-poster-52::before {
+  background: radial-gradient(circle, hsla(310.4, 92%, 74%, .78), hsla(357.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-52::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(310.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-52 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-52 .poster-open {
+  border-color: hsla(310.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(310.4, 80%, 55%, .24);
+}
+
+.film-poster-52 .poster-title {
+  text-shadow: 0 2px 22px hsla(310.4, 90%, 8%, .86);
+}
+.film-poster-53 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(87.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(134.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(87.9, 43%, 30%), hsl(134.9, 32%, 17%) 58%, hsl(270.9, 28%, 8%));
+  --poster-accent: hsl(96.9, 86%, 79%);
+}
+
+.film-poster-53::before {
+  background: radial-gradient(circle, hsla(87.9, 92%, 74%, .78), hsla(134.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-53::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(87.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-53 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-53 .poster-open {
+  border-color: hsla(87.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(87.9, 80%, 55%, .24);
+}
+
+.film-poster-53 .poster-title {
+  text-shadow: 0 2px 22px hsla(87.9, 90%, 8%, .86);
+}
+.film-poster-54 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(225.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(272.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(225.4, 43%, 30%), hsl(272.4, 32%, 17%) 58%, hsl(48.4, 28%, 8%));
+  --poster-accent: hsl(234.4, 86%, 79%);
+}
+
+.film-poster-54::before {
+  background: radial-gradient(circle, hsla(225.4, 92%, 74%, .78), hsla(272.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-54::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(225.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-54 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-54 .poster-open {
+  border-color: hsla(225.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(225.4, 80%, 55%, .24);
+}
+
+.film-poster-54 .poster-title {
+  text-shadow: 0 2px 22px hsla(225.4, 90%, 8%, .86);
+}
+.film-poster-55 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(2.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(49.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(2.9, 43%, 30%), hsl(49.9, 32%, 17%) 58%, hsl(185.9, 28%, 8%));
+  --poster-accent: hsl(11.9, 86%, 79%);
+}
+
+.film-poster-55::before {
+  background: radial-gradient(circle, hsla(2.9, 92%, 74%, .78), hsla(49.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-55::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(2.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-55 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-55 .poster-open {
+  border-color: hsla(2.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(2.9, 80%, 55%, .24);
+}
+
+.film-poster-55 .poster-title {
+  text-shadow: 0 2px 22px hsla(2.9, 90%, 8%, .86);
+}
+.film-poster-56 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(140.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(187.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(140.4, 43%, 30%), hsl(187.4, 32%, 17%) 58%, hsl(323.4, 28%, 8%));
+  --poster-accent: hsl(149.4, 86%, 79%);
+}
+
+.film-poster-56::before {
+  background: radial-gradient(circle, hsla(140.4, 92%, 74%, .78), hsla(187.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-56::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(140.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-56 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-56 .poster-open {
+  border-color: hsla(140.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(140.4, 80%, 55%, .24);
+}
+
+.film-poster-56 .poster-title {
+  text-shadow: 0 2px 22px hsla(140.4, 90%, 8%, .86);
+}
+.film-poster-57 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(278.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(325.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(278.0, 43%, 30%), hsl(325.0, 32%, 17%) 58%, hsl(101.0, 28%, 8%));
+  --poster-accent: hsl(287.0, 86%, 79%);
+}
+
+.film-poster-57::before {
+  background: radial-gradient(circle, hsla(278.0, 92%, 74%, .78), hsla(325.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-57::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(278.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-57 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-57 .poster-open {
+  border-color: hsla(278.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(278.0, 80%, 55%, .24);
+}
+
+.film-poster-57 .poster-title {
+  text-shadow: 0 2px 22px hsla(278.0, 90%, 8%, .86);
+}
+.film-poster-58 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(55.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(102.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(55.5, 43%, 30%), hsl(102.5, 32%, 17%) 58%, hsl(238.5, 28%, 8%));
+  --poster-accent: hsl(64.5, 86%, 79%);
+}
+
+.film-poster-58::before {
+  background: radial-gradient(circle, hsla(55.5, 92%, 74%, .78), hsla(102.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-58::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(55.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-58 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-58 .poster-open {
+  border-color: hsla(55.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(55.5, 80%, 55%, .24);
+}
+
+.film-poster-58 .poster-title {
+  text-shadow: 0 2px 22px hsla(55.5, 90%, 8%, .86);
+}
+.film-poster-59 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(193.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(240.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(193.0, 43%, 30%), hsl(240.0, 32%, 17%) 58%, hsl(16.0, 28%, 8%));
+  --poster-accent: hsl(202.0, 86%, 79%);
+}
+
+.film-poster-59::before {
+  background: radial-gradient(circle, hsla(193.0, 92%, 74%, .78), hsla(240.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-59::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(193.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-59 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-59 .poster-open {
+  border-color: hsla(193.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(193.0, 80%, 55%, .24);
+}
+
+.film-poster-59 .poster-title {
+  text-shadow: 0 2px 22px hsla(193.0, 90%, 8%, .86);
+}
+.film-poster-60 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(330.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(17.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(330.5, 43%, 30%), hsl(17.5, 32%, 17%) 58%, hsl(153.5, 28%, 8%));
+  --poster-accent: hsl(339.5, 86%, 79%);
+}
+
+.film-poster-60::before {
+  background: radial-gradient(circle, hsla(330.5, 92%, 74%, .78), hsla(17.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-60::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(330.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-60 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-60 .poster-open {
+  border-color: hsla(330.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(330.5, 80%, 55%, .24);
+}
+
+.film-poster-60 .poster-title {
+  text-shadow: 0 2px 22px hsla(330.5, 90%, 8%, .86);
+}
+.film-poster-61 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(108.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(155.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(108.0, 43%, 30%), hsl(155.0, 32%, 17%) 58%, hsl(291.0, 28%, 8%));
+  --poster-accent: hsl(117.0, 86%, 79%);
+}
+
+.film-poster-61::before {
+  background: radial-gradient(circle, hsla(108.0, 92%, 74%, .78), hsla(155.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-61::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(108.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-61 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-61 .poster-open {
+  border-color: hsla(108.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(108.0, 80%, 55%, .24);
+}
+
+.film-poster-61 .poster-title {
+  text-shadow: 0 2px 22px hsla(108.0, 90%, 8%, .86);
+}
+.film-poster-62 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(245.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(292.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(245.5, 43%, 30%), hsl(292.5, 32%, 17%) 58%, hsl(68.5, 28%, 8%));
+  --poster-accent: hsl(254.5, 86%, 79%);
+}
+
+.film-poster-62::before {
+  background: radial-gradient(circle, hsla(245.5, 92%, 74%, .78), hsla(292.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-62::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(245.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-62 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-62 .poster-open {
+  border-color: hsla(245.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(245.5, 80%, 55%, .24);
+}
+
+.film-poster-62 .poster-title {
+  text-shadow: 0 2px 22px hsla(245.5, 90%, 8%, .86);
+}
+.film-poster-63 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(23.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(70.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(23.0, 43%, 30%), hsl(70.0, 32%, 17%) 58%, hsl(206.0, 28%, 8%));
+  --poster-accent: hsl(32.0, 86%, 79%);
+}
+
+.film-poster-63::before {
+  background: radial-gradient(circle, hsla(23.0, 92%, 74%, .78), hsla(70.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-63::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(23.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-63 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-63 .poster-open {
+  border-color: hsla(23.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(23.0, 80%, 55%, .24);
+}
+
+.film-poster-63 .poster-title {
+  text-shadow: 0 2px 22px hsla(23.0, 90%, 8%, .86);
+}
+.film-poster-64 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(160.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(207.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(160.5, 43%, 30%), hsl(207.5, 32%, 17%) 58%, hsl(343.5, 28%, 8%));
+  --poster-accent: hsl(169.5, 86%, 79%);
+}
+
+.film-poster-64::before {
+  background: radial-gradient(circle, hsla(160.5, 92%, 74%, .78), hsla(207.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-64::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(160.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-64 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-64 .poster-open {
+  border-color: hsla(160.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(160.5, 80%, 55%, .24);
+}
+
+.film-poster-64 .poster-title {
+  text-shadow: 0 2px 22px hsla(160.5, 90%, 8%, .86);
+}
+.film-poster-65 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(298.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(345.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(298.0, 43%, 30%), hsl(345.0, 32%, 17%) 58%, hsl(121.0, 28%, 8%));
+  --poster-accent: hsl(307.0, 86%, 79%);
+}
+
+.film-poster-65::before {
+  background: radial-gradient(circle, hsla(298.0, 92%, 74%, .78), hsla(345.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-65::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(298.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-65 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-65 .poster-open {
+  border-color: hsla(298.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(298.0, 80%, 55%, .24);
+}
+
+.film-poster-65 .poster-title {
+  text-shadow: 0 2px 22px hsla(298.0, 90%, 8%, .86);
+}
+.film-poster-66 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(75.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(122.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(75.5, 43%, 30%), hsl(122.5, 32%, 17%) 58%, hsl(258.5, 28%, 8%));
+  --poster-accent: hsl(84.5, 86%, 79%);
+}
+
+.film-poster-66::before {
+  background: radial-gradient(circle, hsla(75.5, 92%, 74%, .78), hsla(122.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-66::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(75.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-66 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-66 .poster-open {
+  border-color: hsla(75.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(75.5, 80%, 55%, .24);
+}
+
+.film-poster-66 .poster-title {
+  text-shadow: 0 2px 22px hsla(75.5, 90%, 8%, .86);
+}
+.film-poster-67 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(213.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(260.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(213.0, 43%, 30%), hsl(260.0, 32%, 17%) 58%, hsl(36.0, 28%, 8%));
+  --poster-accent: hsl(222.0, 86%, 79%);
+}
+
+.film-poster-67::before {
+  background: radial-gradient(circle, hsla(213.0, 92%, 74%, .78), hsla(260.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-67::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(213.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-67 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-67 .poster-open {
+  border-color: hsla(213.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(213.0, 80%, 55%, .24);
+}
+
+.film-poster-67 .poster-title {
+  text-shadow: 0 2px 22px hsla(213.0, 90%, 8%, .86);
+}
+.film-poster-68 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(350.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(37.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(350.5, 43%, 30%), hsl(37.5, 32%, 17%) 58%, hsl(173.5, 28%, 8%));
+  --poster-accent: hsl(359.5, 86%, 79%);
+}
+
+.film-poster-68::before {
+  background: radial-gradient(circle, hsla(350.5, 92%, 74%, .78), hsla(37.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-68::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(350.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-68 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-68 .poster-open {
+  border-color: hsla(350.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(350.5, 80%, 55%, .24);
+}
+
+.film-poster-68 .poster-title {
+  text-shadow: 0 2px 22px hsla(350.5, 90%, 8%, .86);
+}
+.film-poster-69 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(128.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(175.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(128.1, 43%, 30%), hsl(175.1, 32%, 17%) 58%, hsl(311.1, 28%, 8%));
+  --poster-accent: hsl(137.1, 86%, 79%);
+}
+
+.film-poster-69::before {
+  background: radial-gradient(circle, hsla(128.1, 92%, 74%, .78), hsla(175.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-69::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(128.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-69 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-69 .poster-open {
+  border-color: hsla(128.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(128.1, 80%, 55%, .24);
+}
+
+.film-poster-69 .poster-title {
+  text-shadow: 0 2px 22px hsla(128.1, 90%, 8%, .86);
+}
+.film-poster-70 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(265.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(312.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(265.6, 43%, 30%), hsl(312.6, 32%, 17%) 58%, hsl(88.6, 28%, 8%));
+  --poster-accent: hsl(274.6, 86%, 79%);
+}
+
+.film-poster-70::before {
+  background: radial-gradient(circle, hsla(265.6, 92%, 74%, .78), hsla(312.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-70::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(265.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-70 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-70 .poster-open {
+  border-color: hsla(265.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(265.6, 80%, 55%, .24);
+}
+
+.film-poster-70 .poster-title {
+  text-shadow: 0 2px 22px hsla(265.6, 90%, 8%, .86);
+}
+.film-poster-71 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(43.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(90.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(43.1, 43%, 30%), hsl(90.1, 32%, 17%) 58%, hsl(226.1, 28%, 8%));
+  --poster-accent: hsl(52.1, 86%, 79%);
+}
+
+.film-poster-71::before {
+  background: radial-gradient(circle, hsla(43.1, 92%, 74%, .78), hsla(90.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-71::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(43.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-71 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-71 .poster-open {
+  border-color: hsla(43.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(43.1, 80%, 55%, .24);
+}
+
+.film-poster-71 .poster-title {
+  text-shadow: 0 2px 22px hsla(43.1, 90%, 8%, .86);
+}
+.film-poster-72 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(180.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(227.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(180.6, 43%, 30%), hsl(227.6, 32%, 17%) 58%, hsl(3.6, 28%, 8%));
+  --poster-accent: hsl(189.6, 86%, 79%);
+}
+
+.film-poster-72::before {
+  background: radial-gradient(circle, hsla(180.6, 92%, 74%, .78), hsla(227.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-72::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(180.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-72 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-72 .poster-open {
+  border-color: hsla(180.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(180.6, 80%, 55%, .24);
+}
+
+.film-poster-72 .poster-title {
+  text-shadow: 0 2px 22px hsla(180.6, 90%, 8%, .86);
+}
+.film-poster-73 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(318.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(5.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(318.1, 43%, 30%), hsl(5.1, 32%, 17%) 58%, hsl(141.1, 28%, 8%));
+  --poster-accent: hsl(327.1, 86%, 79%);
+}
+
+.film-poster-73::before {
+  background: radial-gradient(circle, hsla(318.1, 92%, 74%, .78), hsla(5.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-73::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(318.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-73 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-73 .poster-open {
+  border-color: hsla(318.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(318.1, 80%, 55%, .24);
+}
+
+.film-poster-73 .poster-title {
+  text-shadow: 0 2px 22px hsla(318.1, 90%, 8%, .86);
+}
+.film-poster-74 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(95.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(142.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(95.6, 43%, 30%), hsl(142.6, 32%, 17%) 58%, hsl(278.6, 28%, 8%));
+  --poster-accent: hsl(104.6, 86%, 79%);
+}
+
+.film-poster-74::before {
+  background: radial-gradient(circle, hsla(95.6, 92%, 74%, .78), hsla(142.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-74::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(95.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-74 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-74 .poster-open {
+  border-color: hsla(95.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(95.6, 80%, 55%, .24);
+}
+
+.film-poster-74 .poster-title {
+  text-shadow: 0 2px 22px hsla(95.6, 90%, 8%, .86);
+}
+.film-poster-75 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(233.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(280.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(233.1, 43%, 30%), hsl(280.1, 32%, 17%) 58%, hsl(56.1, 28%, 8%));
+  --poster-accent: hsl(242.1, 86%, 79%);
+}
+
+.film-poster-75::before {
+  background: radial-gradient(circle, hsla(233.1, 92%, 74%, .78), hsla(280.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-75::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(233.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-75 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-75 .poster-open {
+  border-color: hsla(233.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(233.1, 80%, 55%, .24);
+}
+
+.film-poster-75 .poster-title {
+  text-shadow: 0 2px 22px hsla(233.1, 90%, 8%, .86);
+}
+.film-poster-76 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(10.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(57.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(10.6, 43%, 30%), hsl(57.6, 32%, 17%) 58%, hsl(193.6, 28%, 8%));
+  --poster-accent: hsl(19.6, 86%, 79%);
+}
+
+.film-poster-76::before {
+  background: radial-gradient(circle, hsla(10.6, 92%, 74%, .78), hsla(57.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-76::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(10.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-76 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-76 .poster-open {
+  border-color: hsla(10.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(10.6, 80%, 55%, .24);
+}
+
+.film-poster-76 .poster-title {
+  text-shadow: 0 2px 22px hsla(10.6, 90%, 8%, .86);
+}
+.film-poster-77 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(148.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(195.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(148.1, 43%, 30%), hsl(195.1, 32%, 17%) 58%, hsl(331.1, 28%, 8%));
+  --poster-accent: hsl(157.1, 86%, 79%);
+}
+
+.film-poster-77::before {
+  background: radial-gradient(circle, hsla(148.1, 92%, 74%, .78), hsla(195.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-77::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(148.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-77 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-77 .poster-open {
+  border-color: hsla(148.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(148.1, 80%, 55%, .24);
+}
+
+.film-poster-77 .poster-title {
+  text-shadow: 0 2px 22px hsla(148.1, 90%, 8%, .86);
+}
+.film-poster-78 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(285.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(332.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(285.6, 43%, 30%), hsl(332.6, 32%, 17%) 58%, hsl(108.6, 28%, 8%));
+  --poster-accent: hsl(294.6, 86%, 79%);
+}
+
+.film-poster-78::before {
+  background: radial-gradient(circle, hsla(285.6, 92%, 74%, .78), hsla(332.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-78::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(285.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-78 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-78 .poster-open {
+  border-color: hsla(285.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(285.6, 80%, 55%, .24);
+}
+
+.film-poster-78 .poster-title {
+  text-shadow: 0 2px 22px hsla(285.6, 90%, 8%, .86);
+}
+.film-poster-79 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(63.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(110.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(63.1, 43%, 30%), hsl(110.1, 32%, 17%) 58%, hsl(246.1, 28%, 8%));
+  --poster-accent: hsl(72.1, 86%, 79%);
+}
+
+.film-poster-79::before {
+  background: radial-gradient(circle, hsla(63.1, 92%, 74%, .78), hsla(110.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-79::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(63.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-79 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-79 .poster-open {
+  border-color: hsla(63.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(63.1, 80%, 55%, .24);
+}
+
+.film-poster-79 .poster-title {
+  text-shadow: 0 2px 22px hsla(63.1, 90%, 8%, .86);
+}
+.film-poster-80 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(200.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(247.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(200.6, 43%, 30%), hsl(247.6, 32%, 17%) 58%, hsl(23.6, 28%, 8%));
+  --poster-accent: hsl(209.6, 86%, 79%);
+}
+
+.film-poster-80::before {
+  background: radial-gradient(circle, hsla(200.6, 92%, 74%, .78), hsla(247.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-80::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(200.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-80 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-80 .poster-open {
+  border-color: hsla(200.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(200.6, 80%, 55%, .24);
+}
+
+.film-poster-80 .poster-title {
+  text-shadow: 0 2px 22px hsla(200.6, 90%, 8%, .86);
+}
+.film-poster-81 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(338.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(25.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(338.1, 43%, 30%), hsl(25.1, 32%, 17%) 58%, hsl(161.1, 28%, 8%));
+  --poster-accent: hsl(347.1, 86%, 79%);
+}
+
+.film-poster-81::before {
+  background: radial-gradient(circle, hsla(338.1, 92%, 74%, .78), hsla(25.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-81::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(338.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-81 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-81 .poster-open {
+  border-color: hsla(338.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(338.1, 80%, 55%, .24);
+}
+
+.film-poster-81 .poster-title {
+  text-shadow: 0 2px 22px hsla(338.1, 90%, 8%, .86);
+}
+.film-poster-82 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(115.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(162.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(115.7, 43%, 30%), hsl(162.7, 32%, 17%) 58%, hsl(298.7, 28%, 8%));
+  --poster-accent: hsl(124.7, 86%, 79%);
+}
+
+.film-poster-82::before {
+  background: radial-gradient(circle, hsla(115.7, 92%, 74%, .78), hsla(162.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-82::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(115.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-82 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-82 .poster-open {
+  border-color: hsla(115.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(115.7, 80%, 55%, .24);
+}
+
+.film-poster-82 .poster-title {
+  text-shadow: 0 2px 22px hsla(115.7, 90%, 8%, .86);
+}
+.film-poster-83 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(253.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(300.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(253.2, 43%, 30%), hsl(300.2, 32%, 17%) 58%, hsl(76.2, 28%, 8%));
+  --poster-accent: hsl(262.2, 86%, 79%);
+}
+
+.film-poster-83::before {
+  background: radial-gradient(circle, hsla(253.2, 92%, 74%, .78), hsla(300.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-83::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(253.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-83 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-83 .poster-open {
+  border-color: hsla(253.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(253.2, 80%, 55%, .24);
+}
+
+.film-poster-83 .poster-title {
+  text-shadow: 0 2px 22px hsla(253.2, 90%, 8%, .86);
+}
+.film-poster-84 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(30.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(77.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(30.7, 43%, 30%), hsl(77.7, 32%, 17%) 58%, hsl(213.7, 28%, 8%));
+  --poster-accent: hsl(39.7, 86%, 79%);
+}
+
+.film-poster-84::before {
+  background: radial-gradient(circle, hsla(30.7, 92%, 74%, .78), hsla(77.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-84::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(30.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-84 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-84 .poster-open {
+  border-color: hsla(30.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(30.7, 80%, 55%, .24);
+}
+
+.film-poster-84 .poster-title {
+  text-shadow: 0 2px 22px hsla(30.7, 90%, 8%, .86);
+}
+.film-poster-85 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(168.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(215.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(168.2, 43%, 30%), hsl(215.2, 32%, 17%) 58%, hsl(351.2, 28%, 8%));
+  --poster-accent: hsl(177.2, 86%, 79%);
+}
+
+.film-poster-85::before {
+  background: radial-gradient(circle, hsla(168.2, 92%, 74%, .78), hsla(215.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-85::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(168.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-85 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-85 .poster-open {
+  border-color: hsla(168.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(168.2, 80%, 55%, .24);
+}
+
+.film-poster-85 .poster-title {
+  text-shadow: 0 2px 22px hsla(168.2, 90%, 8%, .86);
+}
+.film-poster-86 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(305.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(352.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(305.7, 43%, 30%), hsl(352.7, 32%, 17%) 58%, hsl(128.7, 28%, 8%));
+  --poster-accent: hsl(314.7, 86%, 79%);
+}
+
+.film-poster-86::before {
+  background: radial-gradient(circle, hsla(305.7, 92%, 74%, .78), hsla(352.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-86::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(305.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-86 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-86 .poster-open {
+  border-color: hsla(305.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(305.7, 80%, 55%, .24);
+}
+
+.film-poster-86 .poster-title {
+  text-shadow: 0 2px 22px hsla(305.7, 90%, 8%, .86);
+}
+.film-poster-87 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(83.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(130.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(83.2, 43%, 30%), hsl(130.2, 32%, 17%) 58%, hsl(266.2, 28%, 8%));
+  --poster-accent: hsl(92.2, 86%, 79%);
+}
+
+.film-poster-87::before {
+  background: radial-gradient(circle, hsla(83.2, 92%, 74%, .78), hsla(130.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-87::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(83.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-87 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-87 .poster-open {
+  border-color: hsla(83.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(83.2, 80%, 55%, .24);
+}
+
+.film-poster-87 .poster-title {
+  text-shadow: 0 2px 22px hsla(83.2, 90%, 8%, .86);
+}
+.film-poster-88 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(220.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(267.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(220.7, 43%, 30%), hsl(267.7, 32%, 17%) 58%, hsl(43.7, 28%, 8%));
+  --poster-accent: hsl(229.7, 86%, 79%);
+}
+
+.film-poster-88::before {
+  background: radial-gradient(circle, hsla(220.7, 92%, 74%, .78), hsla(267.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-88::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(220.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-88 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-88 .poster-open {
+  border-color: hsla(220.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(220.7, 80%, 55%, .24);
+}
+
+.film-poster-88 .poster-title {
+  text-shadow: 0 2px 22px hsla(220.7, 90%, 8%, .86);
+}
+.film-poster-89 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(358.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(45.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(358.2, 43%, 30%), hsl(45.2, 32%, 17%) 58%, hsl(181.2, 28%, 8%));
+  --poster-accent: hsl(7.2, 86%, 79%);
+}
+
+.film-poster-89::before {
+  background: radial-gradient(circle, hsla(358.2, 92%, 74%, .78), hsla(45.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-89::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(358.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-89 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-89 .poster-open {
+  border-color: hsla(358.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(358.2, 80%, 55%, .24);
+}
+
+.film-poster-89 .poster-title {
+  text-shadow: 0 2px 22px hsla(358.2, 90%, 8%, .86);
+}
+.film-poster-90 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(135.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(182.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(135.7, 43%, 30%), hsl(182.7, 32%, 17%) 58%, hsl(318.7, 28%, 8%));
+  --poster-accent: hsl(144.7, 86%, 79%);
+}
+
+.film-poster-90::before {
+  background: radial-gradient(circle, hsla(135.7, 92%, 74%, .78), hsla(182.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-90::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(135.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-90 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-90 .poster-open {
+  border-color: hsla(135.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(135.7, 80%, 55%, .24);
+}
+
+.film-poster-90 .poster-title {
+  text-shadow: 0 2px 22px hsla(135.7, 90%, 8%, .86);
+}
+.film-poster-91 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(273.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(320.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(273.2, 43%, 30%), hsl(320.2, 32%, 17%) 58%, hsl(96.2, 28%, 8%));
+  --poster-accent: hsl(282.2, 86%, 79%);
+}
+
+.film-poster-91::before {
+  background: radial-gradient(circle, hsla(273.2, 92%, 74%, .78), hsla(320.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-91::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(273.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-91 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-91 .poster-open {
+  border-color: hsla(273.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(273.2, 80%, 55%, .24);
+}
+
+.film-poster-91 .poster-title {
+  text-shadow: 0 2px 22px hsla(273.2, 90%, 8%, .86);
+}
+.film-poster-92 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(50.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(97.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(50.7, 43%, 30%), hsl(97.7, 32%, 17%) 58%, hsl(233.7, 28%, 8%));
+  --poster-accent: hsl(59.7, 86%, 79%);
+}
+
+.film-poster-92::before {
+  background: radial-gradient(circle, hsla(50.7, 92%, 74%, .78), hsla(97.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-92::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(50.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-92 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-92 .poster-open {
+  border-color: hsla(50.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(50.7, 80%, 55%, .24);
+}
+
+.film-poster-92 .poster-title {
+  text-shadow: 0 2px 22px hsla(50.7, 90%, 8%, .86);
+}
+.film-poster-93 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(188.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(235.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(188.2, 43%, 30%), hsl(235.2, 32%, 17%) 58%, hsl(11.2, 28%, 8%));
+  --poster-accent: hsl(197.2, 86%, 79%);
+}
+
+.film-poster-93::before {
+  background: radial-gradient(circle, hsla(188.2, 92%, 74%, .78), hsla(235.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-93::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(188.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-93 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-93 .poster-open {
+  border-color: hsla(188.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(188.2, 80%, 55%, .24);
+}
+
+.film-poster-93 .poster-title {
+  text-shadow: 0 2px 22px hsla(188.2, 90%, 8%, .86);
+}
+.film-poster-94 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(325.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(12.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(325.8, 43%, 30%), hsl(12.8, 32%, 17%) 58%, hsl(148.8, 28%, 8%));
+  --poster-accent: hsl(334.8, 86%, 79%);
+}
+
+.film-poster-94::before {
+  background: radial-gradient(circle, hsla(325.8, 92%, 74%, .78), hsla(12.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-94::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(325.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-94 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-94 .poster-open {
+  border-color: hsla(325.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(325.8, 80%, 55%, .24);
+}
+
+.film-poster-94 .poster-title {
+  text-shadow: 0 2px 22px hsla(325.8, 90%, 8%, .86);
+}
+.film-poster-95 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(103.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(150.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(103.3, 43%, 30%), hsl(150.3, 32%, 17%) 58%, hsl(286.3, 28%, 8%));
+  --poster-accent: hsl(112.3, 86%, 79%);
+}
+
+.film-poster-95::before {
+  background: radial-gradient(circle, hsla(103.3, 92%, 74%, .78), hsla(150.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-95::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(103.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-95 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-95 .poster-open {
+  border-color: hsla(103.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(103.3, 80%, 55%, .24);
+}
+
+.film-poster-95 .poster-title {
+  text-shadow: 0 2px 22px hsla(103.3, 90%, 8%, .86);
+}
+.film-poster-96 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(240.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(287.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(240.8, 43%, 30%), hsl(287.8, 32%, 17%) 58%, hsl(63.8, 28%, 8%));
+  --poster-accent: hsl(249.8, 86%, 79%);
+}
+
+.film-poster-96::before {
+  background: radial-gradient(circle, hsla(240.8, 92%, 74%, .78), hsla(287.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-96::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(240.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-96 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-96 .poster-open {
+  border-color: hsla(240.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(240.8, 80%, 55%, .24);
+}
+
+.film-poster-96 .poster-title {
+  text-shadow: 0 2px 22px hsla(240.8, 90%, 8%, .86);
+}
+.film-poster-97 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(18.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(65.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(18.3, 43%, 30%), hsl(65.3, 32%, 17%) 58%, hsl(201.3, 28%, 8%));
+  --poster-accent: hsl(27.3, 86%, 79%);
+}
+
+.film-poster-97::before {
+  background: radial-gradient(circle, hsla(18.3, 92%, 74%, .78), hsla(65.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-97::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(18.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-97 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-97 .poster-open {
+  border-color: hsla(18.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(18.3, 80%, 55%, .24);
+}
+
+.film-poster-97 .poster-title {
+  text-shadow: 0 2px 22px hsla(18.3, 90%, 8%, .86);
+}
+.film-poster-98 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(155.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(202.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(155.8, 43%, 30%), hsl(202.8, 32%, 17%) 58%, hsl(338.8, 28%, 8%));
+  --poster-accent: hsl(164.8, 86%, 79%);
+}
+
+.film-poster-98::before {
+  background: radial-gradient(circle, hsla(155.8, 92%, 74%, .78), hsla(202.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-98::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(155.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-98 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-98 .poster-open {
+  border-color: hsla(155.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(155.8, 80%, 55%, .24);
+}
+
+.film-poster-98 .poster-title {
+  text-shadow: 0 2px 22px hsla(155.8, 90%, 8%, .86);
+}
+.film-poster-99 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(293.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(340.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(293.3, 43%, 30%), hsl(340.3, 32%, 17%) 58%, hsl(116.3, 28%, 8%));
+  --poster-accent: hsl(302.3, 86%, 79%);
+}
+
+.film-poster-99::before {
+  background: radial-gradient(circle, hsla(293.3, 92%, 74%, .78), hsla(340.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-99::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(293.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-99 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-99 .poster-open {
+  border-color: hsla(293.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(293.3, 80%, 55%, .24);
+}
+
+.film-poster-99 .poster-title {
+  text-shadow: 0 2px 22px hsla(293.3, 90%, 8%, .86);
+}
+.film-poster-100 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(70.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(117.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(70.8, 43%, 30%), hsl(117.8, 32%, 17%) 58%, hsl(253.8, 28%, 8%));
+  --poster-accent: hsl(79.8, 86%, 79%);
+}
+
+.film-poster-100::before {
+  background: radial-gradient(circle, hsla(70.8, 92%, 74%, .78), hsla(117.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-100::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(70.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-100 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-100 .poster-open {
+  border-color: hsla(70.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(70.8, 80%, 55%, .24);
+}
+
+.film-poster-100 .poster-title {
+  text-shadow: 0 2px 22px hsla(70.8, 90%, 8%, .86);
+}
+.film-poster-101 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(208.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(255.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(208.3, 43%, 30%), hsl(255.3, 32%, 17%) 58%, hsl(31.3, 28%, 8%));
+  --poster-accent: hsl(217.3, 86%, 79%);
+}
+
+.film-poster-101::before {
+  background: radial-gradient(circle, hsla(208.3, 92%, 74%, .78), hsla(255.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-101::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(208.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-101 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-101 .poster-open {
+  border-color: hsla(208.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(208.3, 80%, 55%, .24);
+}
+
+.film-poster-101 .poster-title {
+  text-shadow: 0 2px 22px hsla(208.3, 90%, 8%, .86);
+}
+.film-poster-102 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(345.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(32.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(345.8, 43%, 30%), hsl(32.8, 32%, 17%) 58%, hsl(168.8, 28%, 8%));
+  --poster-accent: hsl(354.8, 86%, 79%);
+}
+
+.film-poster-102::before {
+  background: radial-gradient(circle, hsla(345.8, 92%, 74%, .78), hsla(32.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-102::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(345.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-102 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-102 .poster-open {
+  border-color: hsla(345.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(345.8, 80%, 55%, .24);
+}
+
+.film-poster-102 .poster-title {
+  text-shadow: 0 2px 22px hsla(345.8, 90%, 8%, .86);
+}
+.film-poster-103 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(123.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(170.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(123.3, 43%, 30%), hsl(170.3, 32%, 17%) 58%, hsl(306.3, 28%, 8%));
+  --poster-accent: hsl(132.3, 86%, 79%);
+}
+
+.film-poster-103::before {
+  background: radial-gradient(circle, hsla(123.3, 92%, 74%, .78), hsla(170.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-103::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(123.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-103 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-103 .poster-open {
+  border-color: hsla(123.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(123.3, 80%, 55%, .24);
+}
+
+.film-poster-103 .poster-title {
+  text-shadow: 0 2px 22px hsla(123.3, 90%, 8%, .86);
+}
+.film-poster-104 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(260.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(307.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(260.8, 43%, 30%), hsl(307.8, 32%, 17%) 58%, hsl(83.8, 28%, 8%));
+  --poster-accent: hsl(269.8, 86%, 79%);
+}
+
+.film-poster-104::before {
+  background: radial-gradient(circle, hsla(260.8, 92%, 74%, .78), hsla(307.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-104::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(260.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-104 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-104 .poster-open {
+  border-color: hsla(260.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(260.8, 80%, 55%, .24);
+}
+
+.film-poster-104 .poster-title {
+  text-shadow: 0 2px 22px hsla(260.8, 90%, 8%, .86);
+}
+.film-poster-105 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(38.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(85.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(38.3, 43%, 30%), hsl(85.3, 32%, 17%) 58%, hsl(221.3, 28%, 8%));
+  --poster-accent: hsl(47.3, 86%, 79%);
+}
+
+.film-poster-105::before {
+  background: radial-gradient(circle, hsla(38.3, 92%, 74%, .78), hsla(85.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-105::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(38.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-105 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-105 .poster-open {
+  border-color: hsla(38.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(38.3, 80%, 55%, .24);
+}
+
+.film-poster-105 .poster-title {
+  text-shadow: 0 2px 22px hsla(38.3, 90%, 8%, .86);
+}
+.film-poster-106 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(175.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(222.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(175.8, 43%, 30%), hsl(222.8, 32%, 17%) 58%, hsl(358.8, 28%, 8%));
+  --poster-accent: hsl(184.8, 86%, 79%);
+}
+
+.film-poster-106::before {
+  background: radial-gradient(circle, hsla(175.8, 92%, 74%, .78), hsla(222.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-106::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(175.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-106 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-106 .poster-open {
+  border-color: hsla(175.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(175.8, 80%, 55%, .24);
+}
+
+.film-poster-106 .poster-title {
+  text-shadow: 0 2px 22px hsla(175.8, 90%, 8%, .86);
+}
+.film-poster-107 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(313.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(0.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(313.4, 43%, 30%), hsl(0.4, 32%, 17%) 58%, hsl(136.4, 28%, 8%));
+  --poster-accent: hsl(322.4, 86%, 79%);
+}
+
+.film-poster-107::before {
+  background: radial-gradient(circle, hsla(313.4, 92%, 74%, .78), hsla(0.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-107::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(313.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-107 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-107 .poster-open {
+  border-color: hsla(313.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(313.4, 80%, 55%, .24);
+}
+
+.film-poster-107 .poster-title {
+  text-shadow: 0 2px 22px hsla(313.4, 90%, 8%, .86);
+}
+.film-poster-108 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(90.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(137.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(90.9, 43%, 30%), hsl(137.9, 32%, 17%) 58%, hsl(273.9, 28%, 8%));
+  --poster-accent: hsl(99.9, 86%, 79%);
+}
+
+.film-poster-108::before {
+  background: radial-gradient(circle, hsla(90.9, 92%, 74%, .78), hsla(137.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-108::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(90.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-108 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-108 .poster-open {
+  border-color: hsla(90.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(90.9, 80%, 55%, .24);
+}
+
+.film-poster-108 .poster-title {
+  text-shadow: 0 2px 22px hsla(90.9, 90%, 8%, .86);
+}
+.film-poster-109 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(228.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(275.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(228.4, 43%, 30%), hsl(275.4, 32%, 17%) 58%, hsl(51.4, 28%, 8%));
+  --poster-accent: hsl(237.4, 86%, 79%);
+}
+
+.film-poster-109::before {
+  background: radial-gradient(circle, hsla(228.4, 92%, 74%, .78), hsla(275.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-109::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(228.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-109 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-109 .poster-open {
+  border-color: hsla(228.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(228.4, 80%, 55%, .24);
+}
+
+.film-poster-109 .poster-title {
+  text-shadow: 0 2px 22px hsla(228.4, 90%, 8%, .86);
+}
+.film-poster-110 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(5.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(52.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(5.9, 43%, 30%), hsl(52.9, 32%, 17%) 58%, hsl(188.9, 28%, 8%));
+  --poster-accent: hsl(14.9, 86%, 79%);
+}
+
+.film-poster-110::before {
+  background: radial-gradient(circle, hsla(5.9, 92%, 74%, .78), hsla(52.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-110::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(5.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-110 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-110 .poster-open {
+  border-color: hsla(5.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(5.9, 80%, 55%, .24);
+}
+
+.film-poster-110 .poster-title {
+  text-shadow: 0 2px 22px hsla(5.9, 90%, 8%, .86);
+}
+.film-poster-111 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(143.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(190.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(143.4, 43%, 30%), hsl(190.4, 32%, 17%) 58%, hsl(326.4, 28%, 8%));
+  --poster-accent: hsl(152.4, 86%, 79%);
+}
+
+.film-poster-111::before {
+  background: radial-gradient(circle, hsla(143.4, 92%, 74%, .78), hsla(190.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-111::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(143.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-111 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-111 .poster-open {
+  border-color: hsla(143.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(143.4, 80%, 55%, .24);
+}
+
+.film-poster-111 .poster-title {
+  text-shadow: 0 2px 22px hsla(143.4, 90%, 8%, .86);
+}
+.film-poster-112 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(280.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(327.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(280.9, 43%, 30%), hsl(327.9, 32%, 17%) 58%, hsl(103.9, 28%, 8%));
+  --poster-accent: hsl(289.9, 86%, 79%);
+}
+
+.film-poster-112::before {
+  background: radial-gradient(circle, hsla(280.9, 92%, 74%, .78), hsla(327.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-112::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(280.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-112 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-112 .poster-open {
+  border-color: hsla(280.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(280.9, 80%, 55%, .24);
+}
+
+.film-poster-112 .poster-title {
+  text-shadow: 0 2px 22px hsla(280.9, 90%, 8%, .86);
+}
+.film-poster-113 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(58.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(105.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(58.4, 43%, 30%), hsl(105.4, 32%, 17%) 58%, hsl(241.4, 28%, 8%));
+  --poster-accent: hsl(67.4, 86%, 79%);
+}
+
+.film-poster-113::before {
+  background: radial-gradient(circle, hsla(58.4, 92%, 74%, .78), hsla(105.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-113::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(58.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-113 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-113 .poster-open {
+  border-color: hsla(58.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(58.4, 80%, 55%, .24);
+}
+
+.film-poster-113 .poster-title {
+  text-shadow: 0 2px 22px hsla(58.4, 90%, 8%, .86);
+}
+.film-poster-114 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(195.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(242.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(195.9, 43%, 30%), hsl(242.9, 32%, 17%) 58%, hsl(18.9, 28%, 8%));
+  --poster-accent: hsl(204.9, 86%, 79%);
+}
+
+.film-poster-114::before {
+  background: radial-gradient(circle, hsla(195.9, 92%, 74%, .78), hsla(242.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-114::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(195.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-114 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-114 .poster-open {
+  border-color: hsla(195.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(195.9, 80%, 55%, .24);
+}
+
+.film-poster-114 .poster-title {
+  text-shadow: 0 2px 22px hsla(195.9, 90%, 8%, .86);
+}
+.film-poster-115 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(333.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(20.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(333.4, 43%, 30%), hsl(20.4, 32%, 17%) 58%, hsl(156.4, 28%, 8%));
+  --poster-accent: hsl(342.4, 86%, 79%);
+}
+
+.film-poster-115::before {
+  background: radial-gradient(circle, hsla(333.4, 92%, 74%, .78), hsla(20.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-115::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(333.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-115 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-115 .poster-open {
+  border-color: hsla(333.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(333.4, 80%, 55%, .24);
+}
+
+.film-poster-115 .poster-title {
+  text-shadow: 0 2px 22px hsla(333.4, 90%, 8%, .86);
+}
+.film-poster-116 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(110.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(157.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(110.9, 43%, 30%), hsl(157.9, 32%, 17%) 58%, hsl(293.9, 28%, 8%));
+  --poster-accent: hsl(119.9, 86%, 79%);
+}
+
+.film-poster-116::before {
+  background: radial-gradient(circle, hsla(110.9, 92%, 74%, .78), hsla(157.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-116::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(110.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-116 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-116 .poster-open {
+  border-color: hsla(110.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(110.9, 80%, 55%, .24);
+}
+
+.film-poster-116 .poster-title {
+  text-shadow: 0 2px 22px hsla(110.9, 90%, 8%, .86);
+}
+.film-poster-117 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(248.4, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(295.4, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(248.4, 43%, 30%), hsl(295.4, 32%, 17%) 58%, hsl(71.4, 28%, 8%));
+  --poster-accent: hsl(257.4, 86%, 79%);
+}
+
+.film-poster-117::before {
+  background: radial-gradient(circle, hsla(248.4, 92%, 74%, .78), hsla(295.4, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-117::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(248.4, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-117 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-117 .poster-open {
+  border-color: hsla(248.4, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(248.4, 80%, 55%, .24);
+}
+
+.film-poster-117 .poster-title {
+  text-shadow: 0 2px 22px hsla(248.4, 90%, 8%, .86);
+}
+.film-poster-118 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(25.9, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(72.9, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(25.9, 43%, 30%), hsl(72.9, 32%, 17%) 58%, hsl(208.9, 28%, 8%));
+  --poster-accent: hsl(34.9, 86%, 79%);
+}
+
+.film-poster-118::before {
+  background: radial-gradient(circle, hsla(25.9, 92%, 74%, .78), hsla(72.9, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-118::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(25.9, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-118 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-118 .poster-open {
+  border-color: hsla(25.9, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(25.9, 80%, 55%, .24);
+}
+
+.film-poster-118 .poster-title {
+  text-shadow: 0 2px 22px hsla(25.9, 90%, 8%, .86);
+}
+.film-poster-119 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(163.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(210.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(163.5, 43%, 30%), hsl(210.5, 32%, 17%) 58%, hsl(346.5, 28%, 8%));
+  --poster-accent: hsl(172.5, 86%, 79%);
+}
+
+.film-poster-119::before {
+  background: radial-gradient(circle, hsla(163.5, 92%, 74%, .78), hsla(210.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-119::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(163.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-119 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-119 .poster-open {
+  border-color: hsla(163.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(163.5, 80%, 55%, .24);
+}
+
+.film-poster-119 .poster-title {
+  text-shadow: 0 2px 22px hsla(163.5, 90%, 8%, .86);
+}
+.film-poster-120 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(301.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(348.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(301.0, 43%, 30%), hsl(348.0, 32%, 17%) 58%, hsl(124.0, 28%, 8%));
+  --poster-accent: hsl(310.0, 86%, 79%);
+}
+
+.film-poster-120::before {
+  background: radial-gradient(circle, hsla(301.0, 92%, 74%, .78), hsla(348.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-120::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(301.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-120 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-120 .poster-open {
+  border-color: hsla(301.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(301.0, 80%, 55%, .24);
+}
+
+.film-poster-120 .poster-title {
+  text-shadow: 0 2px 22px hsla(301.0, 90%, 8%, .86);
+}
+.film-poster-121 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(78.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(125.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(78.5, 43%, 30%), hsl(125.5, 32%, 17%) 58%, hsl(261.5, 28%, 8%));
+  --poster-accent: hsl(87.5, 86%, 79%);
+}
+
+.film-poster-121::before {
+  background: radial-gradient(circle, hsla(78.5, 92%, 74%, .78), hsla(125.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-121::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(78.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-121 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-121 .poster-open {
+  border-color: hsla(78.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(78.5, 80%, 55%, .24);
+}
+
+.film-poster-121 .poster-title {
+  text-shadow: 0 2px 22px hsla(78.5, 90%, 8%, .86);
+}
+.film-poster-122 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(216.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(263.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(216.0, 43%, 30%), hsl(263.0, 32%, 17%) 58%, hsl(39.0, 28%, 8%));
+  --poster-accent: hsl(225.0, 86%, 79%);
+}
+
+.film-poster-122::before {
+  background: radial-gradient(circle, hsla(216.0, 92%, 74%, .78), hsla(263.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-122::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(216.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-122 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-122 .poster-open {
+  border-color: hsla(216.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(216.0, 80%, 55%, .24);
+}
+
+.film-poster-122 .poster-title {
+  text-shadow: 0 2px 22px hsla(216.0, 90%, 8%, .86);
+}
+.film-poster-123 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(353.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(40.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(353.5, 43%, 30%), hsl(40.5, 32%, 17%) 58%, hsl(176.5, 28%, 8%));
+  --poster-accent: hsl(2.5, 86%, 79%);
+}
+
+.film-poster-123::before {
+  background: radial-gradient(circle, hsla(353.5, 92%, 74%, .78), hsla(40.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-123::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(353.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-123 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-123 .poster-open {
+  border-color: hsla(353.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(353.5, 80%, 55%, .24);
+}
+
+.film-poster-123 .poster-title {
+  text-shadow: 0 2px 22px hsla(353.5, 90%, 8%, .86);
+}
+.film-poster-124 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(131.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(178.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(131.0, 43%, 30%), hsl(178.0, 32%, 17%) 58%, hsl(314.0, 28%, 8%));
+  --poster-accent: hsl(140.0, 86%, 79%);
+}
+
+.film-poster-124::before {
+  background: radial-gradient(circle, hsla(131.0, 92%, 74%, .78), hsla(178.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-124::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(131.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-124 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-124 .poster-open {
+  border-color: hsla(131.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(131.0, 80%, 55%, .24);
+}
+
+.film-poster-124 .poster-title {
+  text-shadow: 0 2px 22px hsla(131.0, 90%, 8%, .86);
+}
+.film-poster-125 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(268.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(315.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(268.5, 43%, 30%), hsl(315.5, 32%, 17%) 58%, hsl(91.5, 28%, 8%));
+  --poster-accent: hsl(277.5, 86%, 79%);
+}
+
+.film-poster-125::before {
+  background: radial-gradient(circle, hsla(268.5, 92%, 74%, .78), hsla(315.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-125::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(268.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-125 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-125 .poster-open {
+  border-color: hsla(268.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(268.5, 80%, 55%, .24);
+}
+
+.film-poster-125 .poster-title {
+  text-shadow: 0 2px 22px hsla(268.5, 90%, 8%, .86);
+}
+.film-poster-126 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(46.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(93.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(46.0, 43%, 30%), hsl(93.0, 32%, 17%) 58%, hsl(229.0, 28%, 8%));
+  --poster-accent: hsl(55.0, 86%, 79%);
+}
+
+.film-poster-126::before {
+  background: radial-gradient(circle, hsla(46.0, 92%, 74%, .78), hsla(93.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-126::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(46.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-126 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-126 .poster-open {
+  border-color: hsla(46.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(46.0, 80%, 55%, .24);
+}
+
+.film-poster-126 .poster-title {
+  text-shadow: 0 2px 22px hsla(46.0, 90%, 8%, .86);
+}
+.film-poster-127 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(183.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(230.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(183.5, 43%, 30%), hsl(230.5, 32%, 17%) 58%, hsl(6.5, 28%, 8%));
+  --poster-accent: hsl(192.5, 86%, 79%);
+}
+
+.film-poster-127::before {
+  background: radial-gradient(circle, hsla(183.5, 92%, 74%, .78), hsla(230.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-127::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(183.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-127 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-127 .poster-open {
+  border-color: hsla(183.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(183.5, 80%, 55%, .24);
+}
+
+.film-poster-127 .poster-title {
+  text-shadow: 0 2px 22px hsla(183.5, 90%, 8%, .86);
+}
+.film-poster-128 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(321.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(8.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(321.0, 43%, 30%), hsl(8.0, 32%, 17%) 58%, hsl(144.0, 28%, 8%));
+  --poster-accent: hsl(330.0, 86%, 79%);
+}
+
+.film-poster-128::before {
+  background: radial-gradient(circle, hsla(321.0, 92%, 74%, .78), hsla(8.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-128::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(321.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-128 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-128 .poster-open {
+  border-color: hsla(321.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(321.0, 80%, 55%, .24);
+}
+
+.film-poster-128 .poster-title {
+  text-shadow: 0 2px 22px hsla(321.0, 90%, 8%, .86);
+}
+.film-poster-129 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(98.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(145.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(98.5, 43%, 30%), hsl(145.5, 32%, 17%) 58%, hsl(281.5, 28%, 8%));
+  --poster-accent: hsl(107.5, 86%, 79%);
+}
+
+.film-poster-129::before {
+  background: radial-gradient(circle, hsla(98.5, 92%, 74%, .78), hsla(145.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-129::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(98.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-129 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-129 .poster-open {
+  border-color: hsla(98.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(98.5, 80%, 55%, .24);
+}
+
+.film-poster-129 .poster-title {
+  text-shadow: 0 2px 22px hsla(98.5, 90%, 8%, .86);
+}
+.film-poster-130 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(236.0, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(283.0, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(236.0, 43%, 30%), hsl(283.0, 32%, 17%) 58%, hsl(59.0, 28%, 8%));
+  --poster-accent: hsl(245.0, 86%, 79%);
+}
+
+.film-poster-130::before {
+  background: radial-gradient(circle, hsla(236.0, 92%, 74%, .78), hsla(283.0, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-130::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(236.0, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-130 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-130 .poster-open {
+  border-color: hsla(236.0, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(236.0, 80%, 55%, .24);
+}
+
+.film-poster-130 .poster-title {
+  text-shadow: 0 2px 22px hsla(236.0, 90%, 8%, .86);
+}
+.film-poster-131 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(13.5, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(60.5, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(13.5, 43%, 30%), hsl(60.5, 32%, 17%) 58%, hsl(196.5, 28%, 8%));
+  --poster-accent: hsl(22.5, 86%, 79%);
+}
+
+.film-poster-131::before {
+  background: radial-gradient(circle, hsla(13.5, 92%, 74%, .78), hsla(60.5, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-131::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(13.5, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-131 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-131 .poster-open {
+  border-color: hsla(13.5, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(13.5, 80%, 55%, .24);
+}
+
+.film-poster-131 .poster-title {
+  text-shadow: 0 2px 22px hsla(13.5, 90%, 8%, .86);
+}
+.film-poster-132 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(151.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(198.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(151.1, 43%, 30%), hsl(198.1, 32%, 17%) 58%, hsl(334.1, 28%, 8%));
+  --poster-accent: hsl(160.1, 86%, 79%);
+}
+
+.film-poster-132::before {
+  background: radial-gradient(circle, hsla(151.1, 92%, 74%, .78), hsla(198.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-132::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(151.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-132 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-132 .poster-open {
+  border-color: hsla(151.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(151.1, 80%, 55%, .24);
+}
+
+.film-poster-132 .poster-title {
+  text-shadow: 0 2px 22px hsla(151.1, 90%, 8%, .86);
+}
+.film-poster-133 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(288.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(335.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(288.6, 43%, 30%), hsl(335.6, 32%, 17%) 58%, hsl(111.6, 28%, 8%));
+  --poster-accent: hsl(297.6, 86%, 79%);
+}
+
+.film-poster-133::before {
+  background: radial-gradient(circle, hsla(288.6, 92%, 74%, .78), hsla(335.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-133::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(288.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-133 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-133 .poster-open {
+  border-color: hsla(288.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(288.6, 80%, 55%, .24);
+}
+
+.film-poster-133 .poster-title {
+  text-shadow: 0 2px 22px hsla(288.6, 90%, 8%, .86);
+}
+.film-poster-134 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(66.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(113.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(66.1, 43%, 30%), hsl(113.1, 32%, 17%) 58%, hsl(249.1, 28%, 8%));
+  --poster-accent: hsl(75.1, 86%, 79%);
+}
+
+.film-poster-134::before {
+  background: radial-gradient(circle, hsla(66.1, 92%, 74%, .78), hsla(113.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-134::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(66.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-134 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-134 .poster-open {
+  border-color: hsla(66.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(66.1, 80%, 55%, .24);
+}
+
+.film-poster-134 .poster-title {
+  text-shadow: 0 2px 22px hsla(66.1, 90%, 8%, .86);
+}
+.film-poster-135 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(203.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(250.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(203.6, 43%, 30%), hsl(250.6, 32%, 17%) 58%, hsl(26.6, 28%, 8%));
+  --poster-accent: hsl(212.6, 86%, 79%);
+}
+
+.film-poster-135::before {
+  background: radial-gradient(circle, hsla(203.6, 92%, 74%, .78), hsla(250.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-135::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(203.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-135 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-135 .poster-open {
+  border-color: hsla(203.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(203.6, 80%, 55%, .24);
+}
+
+.film-poster-135 .poster-title {
+  text-shadow: 0 2px 22px hsla(203.6, 90%, 8%, .86);
+}
+.film-poster-136 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(341.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(28.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(341.1, 43%, 30%), hsl(28.1, 32%, 17%) 58%, hsl(164.1, 28%, 8%));
+  --poster-accent: hsl(350.1, 86%, 79%);
+}
+
+.film-poster-136::before {
+  background: radial-gradient(circle, hsla(341.1, 92%, 74%, .78), hsla(28.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-136::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(341.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-136 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-136 .poster-open {
+  border-color: hsla(341.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(341.1, 80%, 55%, .24);
+}
+
+.film-poster-136 .poster-title {
+  text-shadow: 0 2px 22px hsla(341.1, 90%, 8%, .86);
+}
+.film-poster-137 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(118.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(165.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(118.6, 43%, 30%), hsl(165.6, 32%, 17%) 58%, hsl(301.6, 28%, 8%));
+  --poster-accent: hsl(127.6, 86%, 79%);
+}
+
+.film-poster-137::before {
+  background: radial-gradient(circle, hsla(118.6, 92%, 74%, .78), hsla(165.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-137::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(118.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-137 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-137 .poster-open {
+  border-color: hsla(118.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(118.6, 80%, 55%, .24);
+}
+
+.film-poster-137 .poster-title {
+  text-shadow: 0 2px 22px hsla(118.6, 90%, 8%, .86);
+}
+.film-poster-138 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(256.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(303.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(256.1, 43%, 30%), hsl(303.1, 32%, 17%) 58%, hsl(79.1, 28%, 8%));
+  --poster-accent: hsl(265.1, 86%, 79%);
+}
+
+.film-poster-138::before {
+  background: radial-gradient(circle, hsla(256.1, 92%, 74%, .78), hsla(303.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-138::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(256.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-138 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-138 .poster-open {
+  border-color: hsla(256.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(256.1, 80%, 55%, .24);
+}
+
+.film-poster-138 .poster-title {
+  text-shadow: 0 2px 22px hsla(256.1, 90%, 8%, .86);
+}
+.film-poster-139 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(33.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(80.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(33.6, 43%, 30%), hsl(80.6, 32%, 17%) 58%, hsl(216.6, 28%, 8%));
+  --poster-accent: hsl(42.6, 86%, 79%);
+}
+
+.film-poster-139::before {
+  background: radial-gradient(circle, hsla(33.6, 92%, 74%, .78), hsla(80.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-139::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(33.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-139 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-139 .poster-open {
+  border-color: hsla(33.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(33.6, 80%, 55%, .24);
+}
+
+.film-poster-139 .poster-title {
+  text-shadow: 0 2px 22px hsla(33.6, 90%, 8%, .86);
+}
+.film-poster-140 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(171.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(218.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(171.1, 43%, 30%), hsl(218.1, 32%, 17%) 58%, hsl(354.1, 28%, 8%));
+  --poster-accent: hsl(180.1, 86%, 79%);
+}
+
+.film-poster-140::before {
+  background: radial-gradient(circle, hsla(171.1, 92%, 74%, .78), hsla(218.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-140::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(171.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-140 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-140 .poster-open {
+  border-color: hsla(171.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(171.1, 80%, 55%, .24);
+}
+
+.film-poster-140 .poster-title {
+  text-shadow: 0 2px 22px hsla(171.1, 90%, 8%, .86);
+}
+.film-poster-141 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(308.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(355.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(308.6, 43%, 30%), hsl(355.6, 32%, 17%) 58%, hsl(131.6, 28%, 8%));
+  --poster-accent: hsl(317.6, 86%, 79%);
+}
+
+.film-poster-141::before {
+  background: radial-gradient(circle, hsla(308.6, 92%, 74%, .78), hsla(355.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-141::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(308.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-141 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-141 .poster-open {
+  border-color: hsla(308.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(308.6, 80%, 55%, .24);
+}
+
+.film-poster-141 .poster-title {
+  text-shadow: 0 2px 22px hsla(308.6, 90%, 8%, .86);
+}
+.film-poster-142 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(86.1, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(133.1, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(86.1, 43%, 30%), hsl(133.1, 32%, 17%) 58%, hsl(269.1, 28%, 8%));
+  --poster-accent: hsl(95.1, 86%, 79%);
+}
+
+.film-poster-142::before {
+  background: radial-gradient(circle, hsla(86.1, 92%, 74%, .78), hsla(133.1, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-142::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(86.1, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-142 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-142 .poster-open {
+  border-color: hsla(86.1, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(86.1, 80%, 55%, .24);
+}
+
+.film-poster-142 .poster-title {
+  text-shadow: 0 2px 22px hsla(86.1, 90%, 8%, .86);
+}
+.film-poster-143 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(223.6, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(270.6, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(223.6, 43%, 30%), hsl(270.6, 32%, 17%) 58%, hsl(46.6, 28%, 8%));
+  --poster-accent: hsl(232.6, 86%, 79%);
+}
+
+.film-poster-143::before {
+  background: radial-gradient(circle, hsla(223.6, 92%, 74%, .78), hsla(270.6, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-143::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(223.6, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-143 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-143 .poster-open {
+  border-color: hsla(223.6, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(223.6, 80%, 55%, .24);
+}
+
+.film-poster-143 .poster-title {
+  text-shadow: 0 2px 22px hsla(223.6, 90%, 8%, .86);
+}
+.film-poster-144 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(1.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(48.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(1.2, 43%, 30%), hsl(48.2, 32%, 17%) 58%, hsl(184.2, 28%, 8%));
+  --poster-accent: hsl(10.2, 86%, 79%);
+}
+
+.film-poster-144::before {
+  background: radial-gradient(circle, hsla(1.2, 92%, 74%, .78), hsla(48.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-144::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(1.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-144 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-144 .poster-open {
+  border-color: hsla(1.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(1.2, 80%, 55%, .24);
+}
+
+.film-poster-144 .poster-title {
+  text-shadow: 0 2px 22px hsla(1.2, 90%, 8%, .86);
+}
+.film-poster-145 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(138.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(185.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(138.7, 43%, 30%), hsl(185.7, 32%, 17%) 58%, hsl(321.7, 28%, 8%));
+  --poster-accent: hsl(147.7, 86%, 79%);
+}
+
+.film-poster-145::before {
+  background: radial-gradient(circle, hsla(138.7, 92%, 74%, .78), hsla(185.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-145::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(138.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-145 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-145 .poster-open {
+  border-color: hsla(138.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(138.7, 80%, 55%, .24);
+}
+
+.film-poster-145 .poster-title {
+  text-shadow: 0 2px 22px hsla(138.7, 90%, 8%, .86);
+}
+.film-poster-146 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(276.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(323.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(276.2, 43%, 30%), hsl(323.2, 32%, 17%) 58%, hsl(99.2, 28%, 8%));
+  --poster-accent: hsl(285.2, 86%, 79%);
+}
+
+.film-poster-146::before {
+  background: radial-gradient(circle, hsla(276.2, 92%, 74%, .78), hsla(323.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-146::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(276.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-146 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-146 .poster-open {
+  border-color: hsla(276.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(276.2, 80%, 55%, .24);
+}
+
+.film-poster-146 .poster-title {
+  text-shadow: 0 2px 22px hsla(276.2, 90%, 8%, .86);
+}
+.film-poster-147 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(53.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(100.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(53.7, 43%, 30%), hsl(100.7, 32%, 17%) 58%, hsl(236.7, 28%, 8%));
+  --poster-accent: hsl(62.7, 86%, 79%);
+}
+
+.film-poster-147::before {
+  background: radial-gradient(circle, hsla(53.7, 92%, 74%, .78), hsla(100.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-147::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(53.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-147 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-147 .poster-open {
+  border-color: hsla(53.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(53.7, 80%, 55%, .24);
+}
+
+.film-poster-147 .poster-title {
+  text-shadow: 0 2px 22px hsla(53.7, 90%, 8%, .86);
+}
+.film-poster-148 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(191.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(238.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(191.2, 43%, 30%), hsl(238.2, 32%, 17%) 58%, hsl(14.2, 28%, 8%));
+  --poster-accent: hsl(200.2, 86%, 79%);
+}
+
+.film-poster-148::before {
+  background: radial-gradient(circle, hsla(191.2, 92%, 74%, .78), hsla(238.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-148::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(191.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-148 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-148 .poster-open {
+  border-color: hsla(191.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(191.2, 80%, 55%, .24);
+}
+
+.film-poster-148 .poster-title {
+  text-shadow: 0 2px 22px hsla(191.2, 90%, 8%, .86);
+}
+.film-poster-149 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(328.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(15.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(328.7, 43%, 30%), hsl(15.7, 32%, 17%) 58%, hsl(151.7, 28%, 8%));
+  --poster-accent: hsl(337.7, 86%, 79%);
+}
+
+.film-poster-149::before {
+  background: radial-gradient(circle, hsla(328.7, 92%, 74%, .78), hsla(15.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-149::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(328.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-149 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-149 .poster-open {
+  border-color: hsla(328.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(328.7, 80%, 55%, .24);
+}
+
+.film-poster-149 .poster-title {
+  text-shadow: 0 2px 22px hsla(328.7, 90%, 8%, .86);
+}
+.film-poster-150 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(106.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(153.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(106.2, 43%, 30%), hsl(153.2, 32%, 17%) 58%, hsl(289.2, 28%, 8%));
+  --poster-accent: hsl(115.2, 86%, 79%);
+}
+
+.film-poster-150::before {
+  background: radial-gradient(circle, hsla(106.2, 92%, 74%, .78), hsla(153.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-150::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(106.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-150 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-150 .poster-open {
+  border-color: hsla(106.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(106.2, 80%, 55%, .24);
+}
+
+.film-poster-150 .poster-title {
+  text-shadow: 0 2px 22px hsla(106.2, 90%, 8%, .86);
+}
+.film-poster-151 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(243.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(290.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(243.7, 43%, 30%), hsl(290.7, 32%, 17%) 58%, hsl(66.7, 28%, 8%));
+  --poster-accent: hsl(252.7, 86%, 79%);
+}
+
+.film-poster-151::before {
+  background: radial-gradient(circle, hsla(243.7, 92%, 74%, .78), hsla(290.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-151::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(243.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-151 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-151 .poster-open {
+  border-color: hsla(243.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(243.7, 80%, 55%, .24);
+}
+
+.film-poster-151 .poster-title {
+  text-shadow: 0 2px 22px hsla(243.7, 90%, 8%, .86);
+}
+.film-poster-152 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(21.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(68.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(21.2, 43%, 30%), hsl(68.2, 32%, 17%) 58%, hsl(204.2, 28%, 8%));
+  --poster-accent: hsl(30.2, 86%, 79%);
+}
+
+.film-poster-152::before {
+  background: radial-gradient(circle, hsla(21.2, 92%, 74%, .78), hsla(68.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-152::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(21.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-152 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-152 .poster-open {
+  border-color: hsla(21.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(21.2, 80%, 55%, .24);
+}
+
+.film-poster-152 .poster-title {
+  text-shadow: 0 2px 22px hsla(21.2, 90%, 8%, .86);
+}
+.film-poster-153 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(158.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(205.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(158.7, 43%, 30%), hsl(205.7, 32%, 17%) 58%, hsl(341.7, 28%, 8%));
+  --poster-accent: hsl(167.7, 86%, 79%);
+}
+
+.film-poster-153::before {
+  background: radial-gradient(circle, hsla(158.7, 92%, 74%, .78), hsla(205.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-153::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(158.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-153 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-153 .poster-open {
+  border-color: hsla(158.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(158.7, 80%, 55%, .24);
+}
+
+.film-poster-153 .poster-title {
+  text-shadow: 0 2px 22px hsla(158.7, 90%, 8%, .86);
+}
+.film-poster-154 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(296.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(343.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(296.2, 43%, 30%), hsl(343.2, 32%, 17%) 58%, hsl(119.2, 28%, 8%));
+  --poster-accent: hsl(305.2, 86%, 79%);
+}
+
+.film-poster-154::before {
+  background: radial-gradient(circle, hsla(296.2, 92%, 74%, .78), hsla(343.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-154::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(296.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-154 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-154 .poster-open {
+  border-color: hsla(296.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(296.2, 80%, 55%, .24);
+}
+
+.film-poster-154 .poster-title {
+  text-shadow: 0 2px 22px hsla(296.2, 90%, 8%, .86);
+}
+.film-poster-155 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(73.7, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(120.7, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(73.7, 43%, 30%), hsl(120.7, 32%, 17%) 58%, hsl(256.7, 28%, 8%));
+  --poster-accent: hsl(82.7, 86%, 79%);
+}
+
+.film-poster-155::before {
+  background: radial-gradient(circle, hsla(73.7, 92%, 74%, .78), hsla(120.7, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-155::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(73.7, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-155 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-155 .poster-open {
+  border-color: hsla(73.7, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(73.7, 80%, 55%, .24);
+}
+
+.film-poster-155 .poster-title {
+  text-shadow: 0 2px 22px hsla(73.7, 90%, 8%, .86);
+}
+.film-poster-156 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(211.2, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(258.2, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(211.2, 43%, 30%), hsl(258.2, 32%, 17%) 58%, hsl(34.2, 28%, 8%));
+  --poster-accent: hsl(220.2, 86%, 79%);
+}
+
+.film-poster-156::before {
+  background: radial-gradient(circle, hsla(211.2, 92%, 74%, .78), hsla(258.2, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-156::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(211.2, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-156 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-156 .poster-open {
+  border-color: hsla(211.2, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(211.2, 80%, 55%, .24);
+}
+
+.film-poster-156 .poster-title {
+  text-shadow: 0 2px 22px hsla(211.2, 90%, 8%, .86);
+}
+.film-poster-157 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(348.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(35.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(348.8, 43%, 30%), hsl(35.8, 32%, 17%) 58%, hsl(171.8, 28%, 8%));
+  --poster-accent: hsl(357.8, 86%, 79%);
+}
+
+.film-poster-157::before {
+  background: radial-gradient(circle, hsla(348.8, 92%, 74%, .78), hsla(35.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-157::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(348.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-157 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-157 .poster-open {
+  border-color: hsla(348.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(348.8, 80%, 55%, .24);
+}
+
+.film-poster-157 .poster-title {
+  text-shadow: 0 2px 22px hsla(348.8, 90%, 8%, .86);
+}
+.film-poster-158 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(126.3, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(173.3, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(126.3, 43%, 30%), hsl(173.3, 32%, 17%) 58%, hsl(309.3, 28%, 8%));
+  --poster-accent: hsl(135.3, 86%, 79%);
+}
+
+.film-poster-158::before {
+  background: radial-gradient(circle, hsla(126.3, 92%, 74%, .78), hsla(173.3, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-158::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(126.3, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-158 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-158 .poster-open {
+  border-color: hsla(126.3, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(126.3, 80%, 55%, .24);
+}
+
+.film-poster-158 .poster-title {
+  text-shadow: 0 2px 22px hsla(126.3, 90%, 8%, .86);
+}
+.film-poster-159 {
+  background:
+    radial-gradient(ellipse at 76% 18%, hsla(263.8, 84%, 69%, .52), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, hsla(310.8, 78%, 44%, .38), transparent 42%),
+    linear-gradient(145deg, hsl(263.8, 43%, 30%), hsl(310.8, 32%, 17%) 58%, hsl(86.8, 28%, 8%));
+  --poster-accent: hsl(272.8, 86%, 79%);
+}
+
+.film-poster-159::before {
+  background: radial-gradient(circle, hsla(263.8, 92%, 74%, .78), hsla(310.8, 78%, 52%, .24) 34%, transparent 68%);
+  filter: blur(2px);
+}
+
+.film-poster-159::after {
+  background:
+    linear-gradient(180deg, rgba(7, 8, 12, .02) 18%, rgba(7, 8, 12, .2) 43%, rgba(7, 8, 12, .95) 100%),
+    linear-gradient(128deg, transparent 24%, hsla(263.8, 80%, 90%, .12) 24.3%, transparent 25%);
+}
+
+.film-poster-159 .poster-genre {
+  color: var(--poster-accent);
+}
+
+.film-poster-159 .poster-open {
+  border-color: hsla(263.8, 70%, 82%, .55);
+  box-shadow: 0 0 18px hsla(263.8, 80%, 55%, .24);
+}
+
+.film-poster-159 .poster-title {
+  text-shadow: 0 2px 22px hsla(263.8, 90%, 8%, .86);
+}

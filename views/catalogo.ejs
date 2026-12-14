@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#0a0a0c">
   <title><%= titoloPagina %></title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -18,30 +18,39 @@
     </nav>
 
     <header class="page-header">
-      <p class="eyebrow"><span></span> La collezione</p>
-      <h1>Storie da <em>riscoprire.</em></h1>
+      <p class="eyebrow"><span></span> Archivio in movimento <span class="eyebrow-index">01 — 04</span></p>
+      <h1>Una storia<br>alla <em>volta.</em></h1>
       <% if (titoloRicerca) { %>
         <p><%= film.length %> <%= film.length === 1 ? 'risultato' : 'risultati' %> per “<%= titoloRicerca %>”.</p>
       <% } else { %>
-        <p>Una selezione di <%= film.length %> <%= film.length === 1 ? 'film' : 'film' %> da vivere, ricordare e condividere.</p>
+        <p><%= film.length %> mondi, infinite possibilità. Scegli un titolo e lascia che inizi il viaggio.</p>
       <% } %>
     </header>
 
-    <form class="ricerca" action="/catalogo" method="get">
-      <div>
+    <div class="catalog-tools">
+      <form class="ricerca" action="/catalogo" method="get" role="search">
         <label class="sr-only" for="titolo">Cerca un film per titolo</label>
         <span class="search-icon" aria-hidden="true">⌕</span>
-        <input type="search" id="titolo" name="titolo" placeholder="Cerca un film..." value="<%= titoloRicerca %>">
-        <button class="button button-primary" type="submit">Cerca <span aria-hidden="true">→</span></button>
-      </div>
-      <% if (titoloRicerca) { %>
-        <a class="reset-search" href="/catalogo">Mostra tutta la collezione <span aria-hidden="true">↗</span></a>
-      <% } %>
-    </form>
+        <input type="search" id="titolo" name="titolo" placeholder="Cerca un film, un regista..." value="<%= titoloRicerca %>" autocomplete="off">
+        <button class="button button-primary" type="submit" aria-label="Cerca nel catalogo"><span aria-hidden="true">↗</span></button>
+      </form>
+      <label class="sort-control" for="sort-films">
+        <span>Ordina per</span>
+        <select id="sort-films" aria-label="Ordina i film">
+          <option value="featured">In evidenza</option>
+          <option value="newest">Più recenti</option>
+          <option value="oldest">Più classici</option>
+          <option value="title">Titolo A–Z</option>
+        </select>
+      </label>
+    </div>
 
     <div class="collection-heading">
-      <h2><%= titoloRicerca ? 'Risultati della ricerca' : 'In evidenza' %></h2>
-      <span><%= film.length %> titoli</span>
+      <div>
+        <span class="section-kicker">LA SELEZIONE</span>
+        <h2><%= titoloRicerca ? 'Risultati della ricerca' : 'Da guardare, riguardare.' %></h2>
+      </div>
+      <span class="result-count" data-result-count aria-live="polite"><%= film.length %> titoli</span>
     </div>
 
     <% if (film.length === 0) { %>
@@ -51,10 +60,17 @@
         <p class="nessun-risultato">La collezione è vuota per ora. Aggiungi il primo film.</p>
       <% } %>
     <% } else { %>
+      <% const generi = [...new Set(film.map(opera => opera.genere).filter(Boolean))]; %>
+      <div class="genre-filters" aria-label="Filtra per genere">
+        <button class="genre-chip is-active" type="button" data-genre-filter="all" aria-pressed="true">Tutti <span><%= film.length %></span></button>
+        <% generi.forEach(genere => { %>
+          <button class="genre-chip" type="button" data-genre-filter="<%= genere %>" aria-pressed="false"><%= genere %></button>
+        <% }); %>
+      </div>
       <section class="catalogo" aria-label="Elenco dei film">
         <% film.forEach(opera => { %>
-          <article class="film-card">
-            <a class="film-poster film-poster-<%= (Number(opera.id) - 1) % 6 %>" href="/film/<%= opera.id %>" aria-label="Apri i dettagli di <%= opera.titolo %>">
+          <article class="film-card" data-film-card data-title="<%= opera.titolo %>" data-director="<%= opera.regista %>" data-genre="<%= opera.genere %>" data-year="<%= opera.anno %>">
+            <a class="film-poster film-poster-<%= (Number(opera.id) - 1) % 160 %>" href="/film/<%= opera.id %>" aria-label="Apri i dettagli di <%= opera.titolo %>">
               <span class="poster-number"><%= String(opera.anno || 'FILM').slice(0, 4) %></span>
               <span class="poster-copy">
                 <span class="poster-genre"><%= opera.genere %></span>
@@ -76,7 +92,9 @@
           </article>
         <% }); %>
       </section>
+      <p class="nessun-risultato live-empty" data-live-empty hidden>Nessun titolo corrisponde ai filtri scelti. Prova a cambiare ricerca o genere.</p>
     <% } %>
   </main>
+  <script src="/js/interactions.js" defer></script>
 </body>
 </html>
